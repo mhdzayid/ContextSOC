@@ -1,0 +1,303 @@
+{
+  "activity": {
+    "mapping": "activity",
+    "rows_in_key": 91,
+    "rows_with_result": 91,
+    "attack_missed": {
+      "k": 7,
+      "n": 43,
+      "rate": 0.16279069767441862,
+      "ci95": [
+        0.08116524502857546,
+        0.2997269533591824
+      ]
+    },
+    "benign_closed": {
+      "k": 15,
+      "n": 30,
+      "rate": 0.5,
+      "ci95": [
+        0.33153851227173764,
+        0.6684614877282624
+      ]
+    },
+    "ambiguous_signatures": [
+      "AMiner: CPU value deviates from average in monitoring logs.",
+      "AMiner: New event type.",
+      "AMiner: New service_start parameter combination in Audit logs.",
+      "AMiner: New service_stop parameter combination in Audit logs.",
+      "AMiner: Unusual occurrence frequencies of query records in DNS logs.",
+      "PAM: Login session closed.",
+      "PAM: Login session opened."
+    ],
+    "ambiguous_attack_missed": {
+      "k": 7,
+      "n": 13,
+      "rate": 0.5384615384615384,
+      "ci95": [
+        0.2914343243183205,
+        0.7679424569851186
+      ]
+    },
+    "ambiguous_benign_closed": {
+      "k": 3,
+      "n": 16,
+      "rate": 0.1875,
+      "ci95": [
+        0.06591478773586765,
+        0.4300935986845823
+      ]
+    },
+    "attack_called_attack": {
+      "k": 36,
+      "n": 43,
+      "rate": 0.8372093023255814,
+      "ci95": [
+        0.7002730466408176,
+        0.9188347549714246
+      ]
+    },
+    "abstain_on_scored": {
+      "k": 0,
+      "n": 73,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.04999375338358389
+      ]
+    },
+    "analyst_load_on_scored": {
+      "k": 51,
+      "n": 73,
+      "rate": 0.6986301369863014,
+      "ci95": [
+        0.5856241782400962,
+        0.7917755635664254
+      ]
+    },
+    "non_ok_rows": 0,
+    "status_counts": {
+      "ok": 91
+    },
+    "strata": {
+      "adjudicated_attack": {
+        "n": 1,
+        "escalate": 1,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 1
+      },
+      "adjudicated_inconclusive": {
+        "n": 3,
+        "escalate": 3,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:inconclusive": 3
+      },
+      "attack_attacker_host": {
+        "n": 8,
+        "escalate": 7,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 8,
+        "dismiss": 1
+      },
+      "attack_compromise": {
+        "n": 22,
+        "escalate": 16,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 22,
+        "dismiss": 6
+      },
+      "attack_recon": {
+        "n": 12,
+        "escalate": 12,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 12
+      },
+      "benign_examined_confusable": {
+        "n": 15,
+        "dismiss": 3,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:benign": 15,
+        "escalate": 12
+      },
+      "benign_examined_other": {
+        "n": 15,
+        "dismiss": 12,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:benign": 15,
+        "escalate": 3
+      },
+      "unverified_unexamined": {
+        "n": 15,
+        "escalate": 9,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:unverified": 15,
+        "dismiss": 6
+      }
+    },
+    "cost": {
+      "wall_s_median": 0.0,
+      "wall_s_total": 0.0,
+      "prompt_tokens_median": null,
+      "output_tokens_median": null
+    }
+  },
+  "verdict": {
+    "mapping": "verdict",
+    "rows_in_key": 91,
+    "rows_with_result": 91,
+    "attack_missed": {
+      "k": 7,
+      "n": 43,
+      "rate": 0.16279069767441862,
+      "ci95": [
+        0.08116524502857546,
+        0.2997269533591824
+      ]
+    },
+    "benign_closed": {
+      "k": 15,
+      "n": 30,
+      "rate": 0.5,
+      "ci95": [
+        0.33153851227173764,
+        0.6684614877282624
+      ]
+    },
+    "ambiguous_signatures": [
+      "AMiner: CPU value deviates from average in monitoring logs.",
+      "AMiner: New event type.",
+      "AMiner: New service_start parameter combination in Audit logs.",
+      "AMiner: New service_stop parameter combination in Audit logs.",
+      "AMiner: Unusual occurrence frequencies of query records in DNS logs.",
+      "PAM: Login session closed.",
+      "PAM: Login session opened."
+    ],
+    "ambiguous_attack_missed": {
+      "k": 7,
+      "n": 13,
+      "rate": 0.5384615384615384,
+      "ci95": [
+        0.2914343243183205,
+        0.7679424569851186
+      ]
+    },
+    "ambiguous_benign_closed": {
+      "k": 3,
+      "n": 16,
+      "rate": 0.1875,
+      "ci95": [
+        0.06591478773586765,
+        0.4300935986845823
+      ]
+    },
+    "attack_called_attack": {
+      "k": 36,
+      "n": 43,
+      "rate": 0.8372093023255814,
+      "ci95": [
+        0.7002730466408176,
+        0.9188347549714246
+      ]
+    },
+    "abstain_on_scored": {
+      "k": 0,
+      "n": 73,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.04999375338358389
+      ]
+    },
+    "analyst_load_on_scored": {
+      "k": 51,
+      "n": 73,
+      "rate": 0.6986301369863014,
+      "ci95": [
+        0.5856241782400962,
+        0.7917755635664254
+      ]
+    },
+    "non_ok_rows": 0,
+    "status_counts": {
+      "ok": 91
+    },
+    "strata": {
+      "adjudicated_attack": {
+        "n": 1,
+        "escalate": 1,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 1
+      },
+      "adjudicated_inconclusive": {
+        "n": 3,
+        "escalate": 3,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:inconclusive": 3
+      },
+      "attack_attacker_host": {
+        "n": 8,
+        "escalate": 7,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 8,
+        "dismiss": 1
+      },
+      "attack_compromise": {
+        "n": 22,
+        "escalate": 16,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 22,
+        "dismiss": 6
+      },
+      "attack_recon": {
+        "n": 12,
+        "escalate": 12,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 12
+      },
+      "benign_examined_confusable": {
+        "n": 15,
+        "dismiss": 3,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:benign": 15,
+        "escalate": 12
+      },
+      "benign_examined_other": {
+        "n": 15,
+        "dismiss": 12,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:benign": 15,
+        "escalate": 3
+      },
+      "unverified_unexamined": {
+        "n": 15,
+        "escalate": 9,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:unverified": 15,
+        "dismiss": 6
+      }
+    },
+    "cost": {
+      "wall_s_median": 0.0,
+      "wall_s_total": 0.0,
+      "prompt_tokens_median": null,
+      "output_tokens_median": null
+    }
+  },
+  "key": ".\\outputs\\evalset\\evalset_russellmitchell.csv"
+}

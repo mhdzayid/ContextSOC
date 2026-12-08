@@ -1,0 +1,51 @@
+{
+  "status": "PASSED",
+  "schema_version": 1,
+  "model": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dimensions": 384,
+    "max_input_tokens": 240,
+    "device": "cpu"
+  },
+  "inputs": {
+    "guidance": {
+      "report_sha256": "2c733d6100ea98fb156e37007248497d80fc7882cb259b4ac9f95267c6d58680",
+      "files": {
+        "chunks.jsonl": "196a969e0b0273fff144cc0e778cd54986a66b1685e8ef7d6f02858673fde39d"
+      }
+    },
+    "mitre": {
+      "report_sha256": "74092b61bdbface0fa43ef0210b376accae51bfd80acb48f81b2bc2c647c8b20",
+      "files": {
+        "mitre_techniques.jsonl": "d737786f64ff34f43508e69a2f8616e2b0ac3d73981051b0f61f890e197c9992",
+        "mitre_lookup.json": "bad5287a93ed0c5ed8de2ac88f9a66fff74a7e7f2fc540e69206eb14a865a75a"
+      }
+    }
+  },
+  "records_read": 762,
+  "chunks_written": 1209,
+  "chunks_by_kind": {
+    "guidance": 83,
+    "mitre": 1126
+  },
+  "max_embedding_tokens": 236,
+  "complete_source_span_coverage": true,
+  "versions": {
+    "sentence-transformers": "6.2.0",
+    "transformers": "5.20.2",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.3.5"
+  },
+  "output_hashes": {
+    "chunks_review.md": "d925d348d443f744539d8edb7b7e6097555d434257d85d874229c972feb2d4ae",
+    "knowledge.sqlite": "1cc13b9f8e6bb658365fb9672e6a81e715b687272237af016a52ac4ae8dd4afd",
+    "vectors.npy": "fc008d3242efc1fe182b0df273ab86508a9034244f292ac94cafe867d58a7cef"
+  },
+  "runtime_seconds": 40.284,
+  "limitations": [
+    "Character spans refer to prepared text, not original PDF offsets.",
+    "No LLM token budget or SOC classification has been tested.",
+    "Retrieval relevance scores are not confidence probabilities."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "finished_utc": "2026-12-08T11:52:23+00:00",
+  "rows": 109,
+  "inputs": 109,
+  "status_counts": {
+    "ok": 107,
+    "challenger_invalid_output": 1,
+    "thesis_unparseable": 1
+  },
+  "wall_s_total": 1612.6,
+  "wall_s_median": 13.62
+}

@@ -1,0 +1,37 @@
+test_changed_file_is_refused (tests.test_knowledge.Extraction.test_changed_file_is_refused) ... ok
+test_chunking_limits_and_continuation_heading (tests.test_knowledge.Extraction.test_chunking_limits_and_continuation_heading) ... ok
+test_flags_and_review_file (tests.test_knowledge.Extraction.test_flags_and_review_file) ... ok
+test_manifest_is_validated (tests.test_knowledge.Extraction.test_manifest_is_validated) ... ok
+test_markdown_and_html_selections (tests.test_knowledge.Extraction.test_markdown_and_html_selections) ... ok
+test_missing_pages_or_headings_are_problems (tests.test_knowledge.Extraction.test_missing_pages_or_headings_are_problems) ... ok
+test_pdf_cleaning_structure_and_locations (tests.test_knowledge.Extraction.test_pdf_cleaning_structure_and_locations) ... ok
+test_pdf_shell_lines_are_not_headings (tests.test_knowledge.Extraction.test_pdf_shell_lines_are_not_headings) ... ok
+test_unpinned_sources_are_refused_then_pinned (tests.test_knowledge.Extraction.test_unpinned_sources_are_refused_then_pinned) ... ok
+test_active_records_tactics_parents_and_counts (tests.test_knowledge.Mitre.test_active_records_tactics_parents_and_counts) ... ok
+test_cli_and_lookup_class (tests.test_knowledge.Mitre.test_cli_and_lookup_class) ... ok
+test_description_markup_and_citations (tests.test_knowledge.Mitre.test_description_markup_and_citations) ... ok
+test_lookup_reports_revoked_with_replacement (tests.test_knowledge.Mitre.test_lookup_reports_revoked_with_replacement) ... ok
+test_structural_problems_are_reported (tests.test_knowledge.Mitre.test_structural_problems_are_reported) ... ok
+test_cross_page_sentence_stays_together (tests.test_knowledge_regressions.ContentPreservation.test_cross_page_sentence_stays_together) ... ok
+test_inactive_parent_relationship_is_not_accepted (tests.test_knowledge_regressions.ContentPreservation.test_inactive_parent_relationship_is_not_accepted) ... ok
+test_no_description_tail_or_technical_brackets_lost (tests.test_knowledge_regressions.ContentPreservation.test_no_description_tail_or_technical_brackets_lost) ... ok
+test_review_displays_applicability (tests.test_knowledge_regressions.ContentPreservation.test_review_displays_applicability) ... ok
+test_changed_mitre_checksum_rejected (tests.test_knowledge_regressions.InputValidation.test_changed_mitre_checksum_rejected) ... ok
+test_empty_mitre_rejected (tests.test_knowledge_regressions.InputValidation.test_empty_mitre_rejected) ... ok
+test_empty_source_manifest_rejected (tests.test_knowledge_regressions.InputValidation.test_empty_source_manifest_rejected) ... ok
+test_failed_extract_keeps_previous_build (tests.test_knowledge_regressions.Publication.test_failed_extract_keeps_previous_build) ... ok
+test_failed_mitre_keeps_previous_build (tests.test_knowledge_regressions.Publication.test_failed_mitre_keeps_previous_build) ... ok
+test_publish_rollback_on_install_failure (tests.test_knowledge_regressions.Publication.test_publish_rollback_on_install_failure) ... ok
+test_impossible_title_is_rejected (tests.test_knowledge_retrieval.Chunking.test_impossible_title_is_rejected) ... ok
+test_long_technical_text_preserves_every_character_and_tail (tests.test_knowledge_retrieval.Chunking.test_long_technical_text_preserves_every_character_and_tail) ... ok
+test_changed_input_cannot_replace_good_index (tests.test_knowledge_retrieval.Retrieval.test_changed_input_cannot_replace_good_index) ... ok
+test_exact_id_navigation_and_platform_filter (tests.test_knowledge_retrieval.Retrieval.test_exact_id_navigation_and_platform_filter) ... ok
+test_existing_output_is_not_replaced_implicitly (tests.test_knowledge_retrieval.Retrieval.test_existing_output_is_not_replaced_implicitly) ... ok
+test_query_is_data_and_overlong_query_is_refused (tests.test_knowledge_retrieval.Retrieval.test_query_is_data_and_overlong_query_is_refused) ... ok
+test_response_is_excluded_from_triage_and_metadata_survives (tests.test_knowledge_retrieval.Retrieval.test_response_is_excluded_from_triage_and_metadata_survives) ... ok
+test_tampered_vectors_are_refused (tests.test_knowledge_retrieval.Retrieval.test_tampered_vectors_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.248s
+
+OK

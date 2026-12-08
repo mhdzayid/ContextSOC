@@ -1,0 +1,15 @@
+{
+  "addendum": 1,
+  "sha256_lf_normalised": {
+    "configs/stab_sp_rerun.json": "8ca98edf06f232ee13c37a0be0c8e501794f1cb3c07af658d750eee96aaf3236",
+    "configs/stab_ch_rerun.json": "747b9a5cfa3b95d921d2e6d9e29c8e6a093e32fb08b088d5056d5ab60a687f72",
+    "configs/stab_sp_t07_s1.json": "21ea437839d26c2cbc751d076901c47a0ffcfabb575b00b27ab8c7537242b199",
+    "configs/stab_ch_t07_s1.json": "6333cd0e2c6eff64bbeb4401bfa00ed3a3f1b05cef9f79c534df5cc845adb113",
+    "configs/stab_sp_t07_s2.json": "a79ec6f3d66cd2f39634d392c84fb3304b789a19582bf064e4a2e2f40e94d9d6",
+    "configs/stab_ch_t07_s2.json": "631e637a621129fb9c8a66beb23708f74069d7ac3598f27061846b4d55a7b04d",
+    "configs/stab_sp_t07_s3.json": "0fbfdaa8254bb67171f7baeb5a148e38ec87d84186bc68fe15ecbee44d3c7273",
+    "configs/stab_ch_t07_s3.json": "00181b7b5e16c809a950adbfe3980791ae2784de7306ae74c262f11f614979be",
+    "configs/stab_sp_t07_s4.json": "0c7e6971b1663abbf68e811ece93da07828e53e42196d02407d63c47473231c2",
+    "configs/stab_ch_t07_s4.json": "7467d5008eb97894589de0dc6d4a87588b7a757b118dfc94e2d060199de12911"
+  }
+}

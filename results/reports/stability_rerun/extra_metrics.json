@@ -1,0 +1,40 @@
+{
+  "key": ".\\outputs\\evalset\\evalset_harrison.csv",
+  "cluster_info": {
+    "clusters": 43,
+    "largest_cluster": 11,
+    "largest_cluster_signature": "AMiner: New event type."
+  },
+  "bootstrap": 10000,
+  "runs": {},
+  "stability": {
+    "runs": 2,
+    "per_run": {
+      "test_ch_gemma4-12b_harrison": {
+        "attacks_missed": 0.04,
+        "benign_closed": 0.47368421052631576
+      },
+      "test_ch_gemma4-12b_harrison_rerun": {
+        "attacks_missed": 0.04,
+        "benign_closed": 0.47368421052631576
+      }
+    },
+    "attacks_missed_range": [
+      0.04,
+      0.04
+    ],
+    "benign_closed_range": [
+      0.47368421052631576,
+      0.47368421052631576
+    ],
+    "alerts_with_flips": 0,
+    "alerts_total": 109,
+    "flips_by_label": {},
+    "flipped_attacks": [],
+    "attacks_missed_in_every_run": [
+      "harrison:aminer:10093",
+      "harrison:aminer:10100",
+      "harrison:aminer:10102"
+    ]
+  }
+}

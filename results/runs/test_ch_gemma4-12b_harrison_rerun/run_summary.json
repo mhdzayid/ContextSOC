@@ -1,0 +1,10 @@
+{
+  "finished_utc": "2026-12-08T11:25:04+00:00",
+  "rows": 109,
+  "inputs": 109,
+  "status_counts": {
+    "ok": 109
+  },
+  "wall_s_total": 1433.9,
+  "wall_s_median": 12.32
+}

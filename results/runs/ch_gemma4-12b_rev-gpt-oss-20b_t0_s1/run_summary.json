@@ -1,0 +1,11 @@
+{
+  "finished_utc": "2026-12-08T08:18:14+00:00",
+  "rows": 91,
+  "inputs": 91,
+  "status_counts": {
+    "ok": 90,
+    "challenger_length_limited": 1
+  },
+  "wall_s_total": 1604.7,
+  "wall_s_median": 13.39
+}

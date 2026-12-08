@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "status": "PASSED",
+  "manifest": "/workspace/scratch/eb302f4e510d/tmp/knowledge_v2/data/knowledge/sources.yaml",
+  "manifest_sha256": "23bb18290c800c2f10f5dd1cee87c95b862acc988fb36f36a2122e7254d4a500",
+  "pypdf_version": "5.9.0",
+  "settings": {
+    "max_words": 180,
+    "min_words": 60,
+    "short_line": 0.75,
+    "header_share": 0.6
+  },
+  "citation_precision": "selected page range or section; not exact source line",
+  "sources": {
+    "irm3": {
+      "title": "IRM #3 Unix/Linux Intrusion Detection (Live Analysis on a suspected system)",
+      "file": "sources/IRM-3-UnixLinuxIntrusionDetection.pdf",
+      "sha256": "964f049b5126f8af1d1cba2c4eb8217081687d24e63c03a08ec242d29f247b57",
+      "chunks": 11,
+      "problems": [],
+      "dropped": {
+        "repeated header/footer line": 32,
+        "page number": 8,
+        "drop_lines: ^\\s*#\\s": 26,
+        "drop_lines: ^\\W*On systems with RPM installed": 1,
+        "drop_lines: ^\\W*On (Solaris|Debian|Openbsd)\\b": 3,
+        "pdf spacing repair": 6,
+        "drop_lines: IRMXXX": 1
+      },
+      "flagged": 1,
+      "max_words": 182
+    },
+    "irm5": {
+      "title": "IRM #5 Malicious Network Behaviour",
+      "file": "sources/IRM-5-MaliciousNetworkBehaviour.pdf",
+      "sha256": "cf4a3e7c638c4cbf0f75957c2c256005ff7adc806de317a4a117b089e34dcbe6",
+      "chunks": 8,
+      "problems": [],
+      "dropped": {
+        "repeated header/footer line": 30,
+        "page number": 5,
+        "pdf spacing repair": 2,
+        "drop_lines: IRMXXX": 1
+      },
+      "flagged": 0,
+      "max_words": 176
+    },
+    "irm11": {
+      "title": "IRM #11 Information Leakage",
+      "file": "sources/IRM-11-InformationLeakage.pdf",
+      "sha256": "f9919c2577589b2dcff7f35f98490137f5bc66ff3f4996dc9ac3af481139cfe9",
+      "chunks": 13,
+      "problems": [],
+      "dropped": {
+        "repeated header/footer line": 28,
+        "page number": 7,
+        "pdf spacing repair": 6,
+        "drop_lines: IRMXXX": 1
+      },
+      "flagged": 0,
+      "max_words": 175
+    },
+    "nsa_webshell": {
+      "title": "Detect and Prevent Web Shell Malware (Cybersecurity Information Sheet)",
+      "file": "sources/NSA-ASD-CSI-Web-Shell-Malware-20200422.pdf",
+      "sha256": "64eb2ceb63bc262241d4d17adf26cc1af8163647322093c2047cb8dfeaea41d8",
+      "chunks": 17,
+      "problems": [],
+      "dropped": {
+        "pdf spacing repair": 3,
+        "repeated header/footer line": 10,
+        "page number": 5,
+        "drop_lines: ^\\s*\\d{1,2}\\s+[^\\d.\\s]": 8,
+        "not in keep_lines": 95
+      },
+      "flagged": 0,
+      "max_words": 181
+    },
+    "redhat_audit": {
+      "title": "Red Hat Enterprise Linux 7 Security Guide, 7.6 Understanding Audit Log Files",
+      "file": "sources/RedHat-RHEL7-Understanding-Audit-Log-Files.html",
+      "sha256": "39e6d852b94f2d8b889461b20fedb9657fc1b7b591bde9c77c61073d111f8820",
+      "chunks": 12,
+      "problems": [],
+      "dropped": {
+        "drop_lines: Copy to Clipboard": 7,
+        "drop_lines: Toggle word wrap": 7,
+        "drop_lines: ^\\s*(Github|Youtube|Twitter)\\s*$": 3
+      },
+      "flagged": 0,
+      "max_words": 181
+    },
+    "elastic_web_child": {
+      "title": "Suspicious Child Execution via Web Server (prebuilt detection rule, investigation guide)",
+      "file": "sources/Elastic-persistence_webserver_suspicious_child_execution.md",
+      "sha256": "e50f2aa35bc14ac8e26604601c02c9facec253e46998fc07d03a3c1c6a01269d",
+      "chunks": 4,
+      "problems": [],
+      "dropped": {
+        "strip_text: >\\s*\\*\\*Note\\*\\*:\\s*": 1,
+        "drop_lines: Osquery Markdown Plugin": 1,
+        "drop_lines: placeholder fields": 1,
+        "drop_lines: \\$osquery_\\d+": 5,
+        "strip_text: A user that is running a web application should not spawn other child processes\\.": 1
+      },
+      "flagged": 0,
+      "max_words": 174
+    }
+  },
+  "output_hashes": {
+    "chunks.jsonl": "196a969e0b0273fff144cc0e778cd54986a66b1685e8ef7d6f02858673fde39d",
+    "review.md": "1bcfbf30e1c51a9688982924cb188e7af98724aad50b94bdccb4a2e149923343"
+  }
+}

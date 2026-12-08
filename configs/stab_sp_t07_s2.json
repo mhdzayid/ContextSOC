@@ -1,0 +1,18 @@
+{
+  "run_name": "test_sp_gemma4-12b_harrison_t07_s2",
+  "model": "gemma4:12b",
+  "scenario": "harrison",
+  "inputs": "outputs/evalset/evalset_harrison.agent_inputs.jsonl",
+  "index": "data/indexes/harrison.sqlite",
+  "context_dir": "data/context",
+  "out_root": "outputs/runs",
+  "mode": "single_pass",
+  "think": false,
+  "temperature": 0.7,
+  "seed": 2,
+  "num_ctx": 16384,
+  "num_predict": 2048,
+  "prompt_char_cap": 36000,
+  "ollama_url": "http://127.0.0.1:11434",
+  "timeout_s": 600
+}

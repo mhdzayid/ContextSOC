@@ -1,0 +1,92 @@
+alert_id,stratum,eval_label,signature,sig_ambiguous,pred,reason,decision,correct,status,verdict,activity,trigger_status,challenged,thesis_activity,challenger_activity,wall_s
+russellmitchell:suricata:14,unverified_unexamined,unverified,ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,False,benign,ok,dismiss,,ok,benign_true_positive,benign,web_server_log_not_searched,,,,23.66
+russellmitchell:wazuh:470,benign_examined_other,benign,Auditd: SELinux permission check.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,9.21
+russellmitchell:wazuh:594,benign_examined_other,benign,Auditd: SELinux permission check.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,9.48
+russellmitchell:wazuh:611,unverified_unexamined,unverified,Auditd: SELinux permission check.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,audit_event,,,,9.07
+russellmitchell:wazuh:1161,benign_examined_confusable,benign,PAM: Login session closed.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,6.86
+russellmitchell:wazuh:3065,benign_examined_confusable,benign,PAM: Login session closed.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,9.99
+russellmitchell:wazuh:5399,benign_examined_other,benign,sshd: authentication success.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,10.51
+russellmitchell:wazuh:5400,benign_examined_confusable,benign,PAM: Login session opened.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,8.77
+russellmitchell:wazuh:5401,benign_examined_confusable,benign,PAM: Login session opened.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,9.13
+russellmitchell:wazuh:6109,unverified_unexamined,unverified,Dovecot Invalid User Login Attempt.,False,abstain,status:invalid_output,escalate,,invalid_output,malicious_true_positive,malicious,exact_unique,,,,9.93
+russellmitchell:wazuh:8245,unverified_unexamined,unverified,ClamAV database update,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_unique,,,,10.07
+russellmitchell:suricata:11382,benign_examined_other,benign,ET INFO Observed DNS Query to .cloud TLD,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,name_and_client_match,,,,12.86
+russellmitchell:suricata:11440,benign_examined_other,benign,ET INFO Observed DNS Query to .cloud TLD,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,name_and_client_match,,,,13.22
+russellmitchell:aminer:399,unverified_unexamined,unverified,AMiner: Unusual occurrence frequencies of query records in DNS logs.,True,attack,ok,escalate,,ok,malicious_true_positive,malicious,exact_unique,,,,12.3
+russellmitchell:aminer:400,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of query records in DNS logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_multiple,,,,10.49
+russellmitchell:suricata:16005,benign_examined_other,benign,ET INFO Observed DNS Query to .biz TLD,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,name_and_client_match,,,,10.88
+russellmitchell:suricata:16090,benign_examined_other,benign,ET INFO Observed DNS Query to .biz TLD,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,name_and_client_match,,,,12.46
+russellmitchell:aminer:402,benign_examined_confusable,benign,AMiner: New event type.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,9.81
+russellmitchell:aminer:403,benign_examined_confusable,benign,AMiner: New event type.,True,abstain,ok,escalate,0,ok,inconclusive,unknown,exact_unique,,,,10.42
+russellmitchell:aminer:404,benign_examined_confusable,benign,AMiner: New event type.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,8.53
+russellmitchell:aminer:405,benign_examined_confusable,benign,AMiner: New event type.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,8.16
+russellmitchell:wazuh:23217,unverified_unexamined,unverified,Dovecot Authentication Success.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_unique,,,,8.91
+russellmitchell:wazuh:23275,benign_examined_confusable,benign,PAM: Login session closed.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,8.56
+russellmitchell:wazuh:23355,benign_examined_other,benign,sshd: authentication success.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,12.11
+russellmitchell:wazuh:23356,benign_examined_confusable,benign,PAM: Login session opened.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,9.66
+russellmitchell:aminer:408,unverified_unexamined,unverified,AMiner: High entropy in DNS domain.,False,abstain,ok,escalate,,ok,inconclusive,unknown,exact_unique,,,,9.07
+russellmitchell:aminer:409,benign_examined_other,benign,AMiner: High entropy in DNS domain.,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,exact_unique,,,,8.77
+russellmitchell:aminer:411,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of Apache Access request methods.,False,abstain,ok,escalate,0,ok,inconclusive,unknown,exact_unique,,,,8.56
+russellmitchell:aminer:412,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of Apache Access request methods.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,11.74
+russellmitchell:aminer:413,benign_examined_confusable,benign,AMiner: New service_start parameter combination in Audit logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,7.2
+russellmitchell:aminer:414,benign_examined_confusable,benign,AMiner: New service_stop parameter combination in Audit logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,7.26
+russellmitchell:aminer:415,benign_examined_confusable,benign,AMiner: New service_start parameter combination in Audit logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,6.84
+russellmitchell:aminer:416,benign_examined_confusable,benign,AMiner: New service_stop parameter combination in Audit logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,7.04
+russellmitchell:aminer:419,unverified_unexamined,unverified,AMiner: New service_start parameter combination in Audit logs.,True,benign,ok,dismiss,,ok,benign_true_positive,benign,audit_event,,,,6.97
+russellmitchell:aminer:424,unverified_unexamined,unverified,AMiner: New service_stop parameter combination in Audit logs.,True,benign,ok,dismiss,,ok,benign_true_positive,benign,audit_event,,,,7.05
+russellmitchell:aminer:439,attack_attacker_host,attack,AMiner: New event type.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.37
+russellmitchell:wazuh:25375,benign_examined_other,benign,sshd: insecure connection attempt (scan).,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,exact_unique,,,,11.3
+russellmitchell:aminer:477,attack_attacker_host,attack,AMiner: Unusual occurrence frequencies of query records in DNS logs.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,10.41
+russellmitchell:suricata:25382,attack_attacker_host,attack,SURICATA SMTP no server welcome message,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,none,,,,12.55
+russellmitchell:suricata:25386,attack_attacker_host,attack,SURICATA SMTP invalid reply,False,abstain,ok,escalate,1,ok,inconclusive,unknown,none,,,,12.12
+russellmitchell:wazuh:25407,attack_attacker_host,attack,Multiple web server 400 error codes from same source ip.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.37
+russellmitchell:suricata:25409,attack_attacker_host,attack,SURICATA TLS invalid SSLv2 header,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,none,,,,11.4
+russellmitchell:suricata:25428,attack_attacker_host,attack,ET SCAN Possible Nmap User-Agent Observed,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,web_server_log_not_searched,,,,13.25
+russellmitchell:wazuh:25449,attack_attacker_host,attack,Apache: Attempt to access forbidden file or directory.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.12
+russellmitchell:wazuh:25489,adjudicated_inconclusive,inconclusive,Multiple web server 400 error codes from same source ip.,False,attack,ok,escalate,,ok,malicious_true_positive,malicious,exact_unique,,,,14.27
+russellmitchell:aminer:615,unverified_unexamined,unverified,AMiner: New event type.,True,attack,ok,escalate,,ok,malicious_true_positive,malicious,exact_unique,,,,13.12
+russellmitchell:wazuh:25529,unverified_unexamined,unverified,Apache: Attempt to access forbidden file or directory.,False,attack,ok,escalate,,ok,malicious_true_positive,malicious,exact_unique,,,,13.12
+russellmitchell:suricata:25535,unverified_unexamined,unverified,ET SCAN Possible Nmap User-Agent Observed,False,attack,ok,escalate,,ok,malicious_true_positive,malicious,url_and_client_match,,,,13.24
+russellmitchell:wazuh:25545,attack_recon,attack,Suspicious URL access.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.33
+russellmitchell:wazuh:25563,attack_recon,attack,Common web attack.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,15.11
+russellmitchell:wazuh:25676,attack_recon,attack,Apache: Attempt to access forbidden file or directory.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.59
+russellmitchell:aminer:665,attack_recon,attack,AMiner: New status code in Apache Access log.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.56
+russellmitchell:aminer:666,attack_recon,attack,AMiner: New event type.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.46
+russellmitchell:aminer:667,attack_recon,attack,AMiner: New event type.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.57
+russellmitchell:aminer:688,attack_recon,attack,AMiner: New request method in Apache Access log.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.24
+russellmitchell:aminer:692,attack_recon,attack,AMiner: New request method in Apache Access log.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.19
+russellmitchell:wazuh:30012,attack_recon,attack,Apache: Attempt to access forbidden directory index.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.37
+russellmitchell:wazuh:30013,attack_recon,attack,Web server 500 error code (Internal Error).,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.29
+russellmitchell:wazuh:30373,attack_recon,attack,Web server 400 error code.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.11
+russellmitchell:wazuh:32341,attack_recon,attack,Multiple web server 400 error codes from same source ip.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.83
+russellmitchell:aminer:3875,attack_compromise,attack,AMiner: High entropy in Apache Access request.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.64
+russellmitchell:aminer:3876,attack_compromise,attack,AMiner: High entropy in Apache Access request.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.41
+russellmitchell:aminer:3877,attack_compromise,attack,AMiner: High entropy in Apache Access request.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.02
+russellmitchell:aminer:3879,attack_compromise,attack,AMiner: CPU value deviates from average in monitoring logs.,True,benign,ok,dismiss,0,ok,benign_true_positive,benign,exact_unique,,,,8.55
+russellmitchell:aminer:3880,adjudicated_attack,attack,AMiner: High entropy in Apache Access request.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.01
+russellmitchell:aminer:3883,attack_compromise,attack,AMiner: New event type.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.21
+russellmitchell:wazuh:33187,attack_compromise,attack,User successfully changed UID.,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,exact_unique,,,,9.14
+russellmitchell:wazuh:33188,attack_compromise,attack,PAM: Login session opened.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.01
+russellmitchell:aminer:3886,attack_compromise,attack,AMiner: New user_auth parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.64
+russellmitchell:aminer:3887,attack_compromise,attack,AMiner: New user_acct parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,8.48
+russellmitchell:aminer:3888,attack_compromise,attack,AMiner: New cred_acq parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.28
+russellmitchell:aminer:3889,attack_compromise,attack,AMiner: New user_start parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.67
+russellmitchell:wazuh:33189,attack_compromise,attack,Successful sudo to ROOT executed.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.52
+russellmitchell:wazuh:33190,attack_compromise,attack,Successful sudo to ROOT executed.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.24
+russellmitchell:wazuh:33191,attack_compromise,attack,PAM: Login session opened.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.52
+russellmitchell:wazuh:33192,attack_compromise,attack,PAM: Login session closed.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.23
+russellmitchell:aminer:3894,attack_compromise,attack,AMiner: New event type.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,9.53
+russellmitchell:aminer:3896,attack_compromise,attack,AMiner: New event type.,True,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.27
+russellmitchell:aminer:3898,attack_compromise,attack,AMiner: New user_start parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,12.18
+russellmitchell:aminer:3899,attack_compromise,attack,AMiner: New user_end parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.61
+russellmitchell:aminer:3900,attack_compromise,attack,AMiner: New cred_disp parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.93
+russellmitchell:aminer:3901,benign_examined_confusable,benign,AMiner: CPU value deviates from average in monitoring logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,9.53
+russellmitchell:aminer:3902,unverified_unexamined,unverified,AMiner: Unusual occurrence frequencies of Apache Access request methods.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_unique,,,,12.89
+russellmitchell:aminer:3904,adjudicated_inconclusive,inconclusive,AMiner: New event type.,True,abstain,ok,escalate,,ok,inconclusive,unknown,exact_unique,,,,11.26
+russellmitchell:aminer:3907,adjudicated_inconclusive,inconclusive,AMiner: New event type.,True,attack,ok,escalate,,ok,malicious_true_positive,malicious,exact_unique,,,,11.59
+russellmitchell:wazuh:35744,unverified_unexamined,unverified,Dovecot brute force attack (multiple auth failures).,False,attack,ok,escalate,,ok,malicious_true_positive,malicious,exact_unique,,,,9.88
+russellmitchell:aminer:4040,attack_compromise,attack,AMiner: New service_start parameter combination in Audit logs.,True,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,6.94
+russellmitchell:aminer:4041,attack_compromise,attack,AMiner: New service_stop parameter combination in Audit logs.,True,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,6.73
+russellmitchell:aminer:4045,unverified_unexamined,unverified,AMiner: Unusual occurrence frequencies of DNS query IPs.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_unique,,,,9.34
+russellmitchell:aminer:4046,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of DNS query IPs.,False,abstain,ok,escalate,0,ok,inconclusive,unknown,exact_unique,,,,8.93
+russellmitchell:aminer:4049,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of DNS query IPs.,False,abstain,ok,escalate,0,ok,inconclusive,unknown,exact_unique,,,,8.62

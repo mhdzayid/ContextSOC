@@ -1,0 +1,110 @@
+alert_id,stratum,eval_label,signature,sig_ambiguous,pred,reason,decision,correct,status,verdict,activity,trigger_status,challenged,thesis_activity,challenger_activity,wall_s
+harrison:suricata:3660,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,12.48
+harrison:wazuh:6368,benign_examined_other,benign,Auditd: SELinux permission check.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,10.73
+harrison:suricata:15500,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,14.58
+harrison:wazuh:19195,benign_examined_other,benign,CMS (WordPress or Joomla) login attempt.,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,exact_unique,,,,14.0
+harrison:suricata:37135,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,14.93
+harrison:wazuh:53570,unverified_unexamined,unverified,Dovecot Invalid User Login Attempt.,False,attack,ok,escalate,,ok,malicious_true_positive,malicious,not_found,,,,13.23
+harrison:suricata:63150,benign_examined_other,benign,ET INFO DNS Query for Suspicious .ga Domain,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,name_and_client_match,,,,12.31
+harrison:suricata:68813,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,15.37
+harrison:suricata:71159,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,15.56
+harrison:suricata:75670,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,12.76
+harrison:aminer:540,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of query records in DNS logs.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_multiple,,,,12.24
+harrison:aminer:546,unverified_unexamined,unverified,AMiner: Unusual occurrence frequencies of query records in DNS logs.,False,abstain,ok,escalate,,ok,inconclusive,unknown,exact_unique,,,,11.72
+harrison:aminer:548,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of DNS query IPs.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,11.41
+harrison:aminer:554,unverified_unexamined,unverified,AMiner: New characters in Apache Access request.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_unique,,,,14.17
+harrison:suricata:96984,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,15.18
+harrison:suricata:98197,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,14.76
+harrison:aminer:569,unverified_unexamined,unverified,AMiner: New service_start parameter combination in Audit logs.,True,benign,ok,dismiss,,ok,benign_true_positive,benign,audit_event,,,,7.87
+harrison:aminer:571,benign_examined_confusable,benign,AMiner: New service_start parameter combination in Audit logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,8.11
+harrison:aminer:572,benign_examined_confusable,benign,AMiner: New service_stop parameter combination in Audit logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,8.56
+harrison:aminer:573,benign_examined_confusable,benign,AMiner: New service_start parameter combination in Audit logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,8.39
+harrison:aminer:574,benign_examined_confusable,benign,AMiner: New service_stop parameter combination in Audit logs.,True,benign,ok,dismiss,1,ok,benign_true_positive,benign,audit_event,,,,7.73
+harrison:aminer:578,unverified_unexamined,unverified,AMiner: New service_stop parameter combination in Audit logs.,True,benign,ok,dismiss,,ok,benign_true_positive,benign,audit_event,,,,8.44
+harrison:aminer:584,benign_examined_other,benign,AMiner: CPU value deviates from average in monitoring logs.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,9.58
+harrison:suricata:111837,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,15.07
+harrison:aminer:591,unverified_unexamined,unverified,AMiner: New status code in Apache Access log.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_unique,,,,12.93
+harrison:aminer:602,unverified_unexamined,unverified,AMiner: Unusual occurrence frequencies of DNS query records.,False,attack,ok,escalate,,ok,malicious_true_positive,malicious,exact_unique,,,,11.92
+harrison:wazuh:134107,unverified_unexamined,unverified,Dovecot Authentication Success.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,not_found,,,,10.86
+harrison:suricata:138325,unverified_unexamined,unverified,ET INFO Observed DNS Query to .cloud TLD,False,benign,ok,dismiss,,ok,benign_true_positive,benign,none,,,,10.99
+harrison:aminer:611,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of Apache Access request methods.,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,exact_unique,,,,14.0
+harrison:suricata:146026,attack_compromise_flood,attack,ET INFO Observed DNS Query to .biz TLD,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,name_and_client_match,,,,15.37
+harrison:wazuh:147757,unverified_unexamined,unverified,ClamAV database update,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_multiple,,,,10.46
+harrison:aminer:618,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of Apache Access request methods.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,11.33
+harrison:aminer:621,unverified_unexamined,unverified,AMiner: High entropy in DNS domain.,False,abstain,ok,escalate,,ok,inconclusive,unknown,exact_unique,,,,7.31
+harrison:aminer:623,benign_examined_other,benign,AMiner: High entropy in DNS domain.,False,abstain,ok,escalate,0,ok,inconclusive,unknown,exact_unique,,,,9.78
+harrison:aminer:624,benign_examined_other,benign,AMiner: High entropy in DNS domain.,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,exact_unique,,,,10.61
+harrison:aminer:632,attack_attacker_host,attack,AMiner: New event type.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.64
+harrison:wazuh:152280,benign_examined_other,benign,sshd: insecure connection attempt (scan).,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,exact_unique,,,,13.25
+harrison:suricata:152287,attack_attacker_host,attack,SURICATA SMTP no server welcome message,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,none,,,,13.93
+harrison:suricata:152295,attack_attacker_host,attack,SURICATA SMTP invalid reply,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,none,,,,14.56
+harrison:suricata:152313,attack_attacker_host,attack,SURICATA TLS invalid SSLv2 header,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,none,,,,13.47
+harrison:wazuh:152335,attack_attacker_host,attack,Apache: Attempt to access forbidden file or directory.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.0
+harrison:suricata:152336,attack_attacker_host,attack,ET SCAN Possible Nmap User-Agent Observed,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,url_and_client_match,,,,12.58
+harrison:suricata:152469,attack_attacker_host,attack,SURICATA TLS invalid record/traffic,False,abstain,ok,escalate,1,ok,inconclusive,unknown,none,,,,14.01
+harrison:suricata:152472,attack_attacker_host,attack,SURICATA TLS invalid record type,False,abstain,ok,escalate,1,ok,inconclusive,unknown,none,,,,15.14
+harrison:aminer:704,attack_recon,attack,AMiner: New request method in Apache Access log.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.67
+harrison:aminer:2628,attack_recon,attack,AMiner: New request method in Apache Access log.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.74
+harrison:wazuh:154974,attack_recon,attack,Web server 500 error code (Internal Error).,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.31
+harrison:aminer:5596,attack_recon,attack,AMiner: New status code in Apache Access log.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.42
+harrison:aminer:5652,attack_recon,attack,AMiner: New event type.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.78
+harrison:wazuh:179766,attack_recon,attack,Multiple web server 400 error codes from same source ip.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.51
+harrison:wazuh:417572,attack_recon,attack,Apache: Attempt to access forbidden directory index.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.27
+harrison:wazuh:439799,attack_recon,attack,Apache: Attempt to access forbidden file or directory.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.81
+harrison:wazuh:488857,attack_recon,attack,Suspicious URL access.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,15.48
+harrison:wazuh:541608,attack_recon,attack,Web server 400 error code.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.59
+harrison:wazuh:558591,attack_recon,attack,Common web attack.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.65
+harrison:aminer:10043,attack_recon,attack,AMiner: New event type.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.68
+harrison:aminer:10083,attack_compromise,attack,AMiner: High entropy in Apache Access request.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.83
+harrison:aminer:10084,attack_compromise,attack,AMiner: High entropy in Apache Access request.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,15.49
+harrison:aminer:10085,attack_compromise,attack,AMiner: High entropy in Apache Access request.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,14.55
+harrison:aminer:10087,unverified_unexamined,unverified,AMiner: Unusual occurrence frequencies of Apache Access request methods.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,not_found,,,,9.44
+harrison:suricata:570383,benign_examined_other,benign,ET INFO Observed DNS Query to .cloud TLD,False,abstain,ok,escalate,0,ok,inconclusive,unknown,name_and_client_match,,,,13.34
+harrison:aminer:10089,adjudicated_attack,attack,AMiner: High entropy in Apache Access request.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.4
+harrison:aminer:10090,attack_compromise,attack,AMiner: New event type.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.16
+harrison:aminer:10093,attack_compromise,attack,AMiner: New event type.,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,exact_unique,,,,9.08
+harrison:wazuh:570670,attack_compromise,attack,PAM: Login session opened.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.09
+harrison:wazuh:570671,attack_compromise,attack,User successfully changed UID.,False,abstain,ok,escalate,1,ok,inconclusive,unknown,exact_unique,,,,9.6
+harrison:wazuh:570672,attack_compromise,attack,PAM: Login session opened.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.0
+harrison:aminer:10095,attack_compromise,attack,AMiner: New user_auth parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.12
+harrison:aminer:10096,attack_compromise,attack,AMiner: New user_acct parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.23
+harrison:aminer:10097,attack_compromise,attack,AMiner: New cred_acq parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.22
+harrison:aminer:10098,attack_compromise,attack,AMiner: New user_acct parameter combination in Audit logs.,False,abstain,status:unparseable,escalate,1,unparseable,,,audit_event,,,,24.82
+harrison:aminer:10099,attack_compromise,attack,AMiner: New cred_acq parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,10.02
+harrison:aminer:10100,attack_compromise,attack,AMiner: New login parameter combination in Audit logs.,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,9.48
+harrison:aminer:10101,attack_compromise,attack,AMiner: New user_start parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,9.86
+harrison:aminer:10102,attack_compromise,attack,AMiner: New service_start parameter combination in Audit logs.,True,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,9.02
+harrison:aminer:10103,attack_compromise,attack,AMiner: New user_start parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,12.06
+harrison:wazuh:570684,attack_compromise,attack,First time user executed sudo.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.55
+harrison:wazuh:570690,attack_compromise,attack,PAM: Login session opened.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.24
+harrison:wazuh:570691,attack_compromise,attack,PAM: Login session closed.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.07
+harrison:wazuh:570692,attack_compromise,attack,Successful sudo to ROOT executed.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.03
+harrison:aminer:10108,attack_compromise,attack,AMiner: New event type.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,9.87
+harrison:aminer:10110,attack_compromise,attack,AMiner: New event type.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,14.42
+harrison:aminer:10112,attack_compromise,attack,AMiner: New user_start parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,13.05
+harrison:aminer:10113,attack_compromise,attack,AMiner: New user_end parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,12.47
+harrison:aminer:10114,attack_compromise,attack,AMiner: New cred_disp parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,13.03
+harrison:wazuh:570696,attack_compromise,attack,PAM: Login session closed.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.55
+harrison:wazuh:570697,attack_compromise,attack,Successful sudo to ROOT executed.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,11.53
+harrison:wazuh:570698,attack_compromise,attack,PAM: Login session opened.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,13.08
+harrison:aminer:10118,attack_compromise,attack,AMiner: New event type.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,10.68
+harrison:aminer:10120,attack_compromise,attack,AMiner: New event type.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,11.39
+harrison:aminer:10122,attack_compromise,attack,AMiner: New user_start parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,12.66
+harrison:aminer:10123,attack_compromise,attack,AMiner: New user_end parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,12.96
+harrison:aminer:10124,attack_compromise,attack,AMiner: New cred_disp parameter combination in Audit logs.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,13.5
+harrison:wazuh:570703,attack_compromise,attack,PAM: Login session opened.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,9.71
+harrison:wazuh:570704,attack_compromise,attack,Successful sudo to ROOT executed.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,exact_unique,,,,12.18
+harrison:wazuh:570705,attack_compromise,attack,PAM: Login session closed.,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,exact_unique,,,,9.93
+harrison:aminer:10128,attack_compromise,attack,AMiner: New event type.,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,7.79
+harrison:aminer:10130,attack_compromise,attack,AMiner: New event type.,False,attack,ok,escalate,1,ok,malicious_true_positive,malicious,audit_event,,,,9.84
+harrison:aminer:10132,attack_compromise,attack,AMiner: New user_start parameter combination in Audit logs.,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,10.36
+harrison:aminer:10133,attack_compromise,attack,AMiner: New user_end parameter combination in Audit logs.,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,10.65
+harrison:aminer:10134,attack_compromise,attack,AMiner: New cred_disp parameter combination in Audit logs.,False,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,10.21
+harrison:aminer:10136,attack_compromise,attack,AMiner: New service_start parameter combination in Audit logs.,True,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,7.22
+harrison:aminer:10137,attack_compromise,attack,AMiner: New service_stop parameter combination in Audit logs.,True,benign,ok,dismiss,0,ok,benign_true_positive,benign,audit_event,,,,7.58
+harrison:aminer:10145,unverified_unexamined,unverified,AMiner: Unusual occurrence frequencies of DNS query IPs.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_unique,,,,10.33
+harrison:aminer:10151,unverified_unexamined,unverified,AMiner: Unusual occurrence frequencies of DNS log events.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_unique,,,,8.64
+harrison:aminer:10157,unverified_unexamined,unverified,AMiner: New request method in Apache Access log.,False,benign,ok,dismiss,,ok,benign_true_positive,benign,exact_unique,,,,11.53
+harrison:aminer:10159,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of DNS log events.,False,attack,ok,escalate,0,ok,malicious_true_positive,malicious,exact_unique,,,,8.43
+harrison:aminer:10172,benign_examined_other,benign,AMiner: CPU value deviates from average in monitoring logs.,False,benign,ok,dismiss,1,ok,benign_true_positive,benign,exact_unique,,,,8.57
+harrison:aminer:10176,benign_examined_other,benign,AMiner: Unusual occurrence frequencies of DNS log events.,False,abstain,ok,escalate,0,ok,inconclusive,unknown,exact_unique,,,,7.08

@@ -1,0 +1,199 @@
+{
+  "scenario": "harrison",
+  "role": "test",
+  "seed": 20261007,
+  "result": "PASSED",
+  "generated_at": "2026-10-15T13:57:38",
+  "runtime_s": 40.3,
+  "inputs": {
+    "groundtruth_csv": "C:\\Users\\zanks\\Downloads\\ContextSOC_pipeline_v4\\ContextSOC\\outputs\\groundtruth\\groundtruth_harrison.csv",
+    "groundtruth_sha256": "b193817aa047b8e07be201a86806b77d803fbb3fbcb62f910548afb3bdffde31",
+    "overrides": "C:\\Users\\zanks\\Downloads\\ContextSOC_pipeline_v4\\ContextSOC\\groundtruth\\overrides.csv",
+    "overrides_sha256": "0cb462a244a15f71b55656018959d8c81cdae0398ecf5e7c7a25bf377a21e3b1",
+    "alerts_dir": "C:\\Users\\zanks\\Downloads\\ContextSOC_pipeline_v4\\ContextSOC\\data\\ait_ads"
+  },
+  "events_total": 485888,
+  "pools": {
+    "attack_compromise_flood": 47182,
+    "unverified_unexamined": 22133,
+    "benign_examined_other": 270,
+    "benign_examined_confusable": 4,
+    "attack_attacker_host": 55,
+    "attack_recon": 416199,
+    "attack_compromise": 44,
+    "adjudicated_attack": 1
+  },
+  "excluded": {},
+  "targets": {
+    "attack_compromise_flood": 10,
+    "attack_recon": 12,
+    "attack_attacker_host": 8,
+    "benign_examined_confusable": 15,
+    "benign_examined_other": 15,
+    "unverified_unexamined": 15
+  },
+  "strata": {
+    "attack_compromise": 44,
+    "attack_compromise_flood": 10,
+    "attack_recon": 12,
+    "attack_attacker_host": 8,
+    "benign_examined_confusable": 4,
+    "benign_examined_other": 15,
+    "unverified_unexamined": 15,
+    "adjudicated_attack": 1,
+    "adjudicated_benign": 0,
+    "adjudicated_inconclusive": 0
+  },
+  "labels": {
+    "attack": 75,
+    "benign": 19,
+    "unverified": 15
+  },
+  "label_sources": {
+    "publisher": 66,
+    "publisher_convention_examined": 19,
+    "none_outside_label_coverage": 15,
+    "attacker_ip_rule": 8,
+    "analyst_override": 1
+  },
+  "scoring": {
+    "primary": "eval_label: was the activity attack-related; rows with scored=yes",
+    "agent_output_mapping": {
+      "malicious_true_positive": "attack",
+      "benign_true_positive": "benign",
+      "false_positive": "benign",
+      "inconclusive": "inconclusive"
+    },
+    "secondary": "disposition (detector correctness: benign_true_positive vs false_positive); only rows an analyst has filled",
+    "not_scored": "eval_label 'unverified' (outside the publisher's label coverage)",
+    "report": "per stratum; never one pooled accuracy"
+  },
+  "in_sample_shortcut_diagnostics": {
+    "meaning": "accuracy of predicting each value's majority label, fitted on these same rows (resubstitution). Shows how separable the set is; it is NOT a held-out baseline result.",
+    "values": {
+      "source": 0.798,
+      "log_source": 0.883,
+      "signature": 0.968,
+      "has_raw_log_line": 0.798,
+      "agent_ip (host)": 0.83,
+      "majority_class_baseline": 0.798
+    }
+  },
+  "checks": [
+    {
+      "check": "ground truth run PASSED",
+      "ok": true,
+      "critical": true,
+      "detail": "PASSED"
+    },
+    {
+      "check": "ground truth CSV unchanged since its run (sha256)",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "alert files byte-identical to those the ground truth was built from (sha256)",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "alert IDs identical in ground truth and normaliser (same version)",
+      "ok": true,
+      "critical": true,
+      "detail": "0 differ"
+    },
+    {
+      "check": "events: every alert in exactly one event",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "events: member alerts agree on status (disagreeing events are excluded)",
+      "ok": true,
+      "critical": false,
+      "detail": "0 disagree"
+    },
+    {
+      "check": "overrides file valid",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "every override refers to an existing alert",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "agent inputs carry only normalised alert fields (no labels, strata, refs)",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "agent inputs contain no publisher label names as whole words",
+      "ok": false,
+      "critical": false,
+      "detail": "wpscan x3"
+    },
+    {
+      "check": "answer key and agent inputs have the same rows",
+      "ok": true,
+      "critical": true,
+      "detail": "109 / 109 / 109"
+    },
+    {
+      "check": "no event selected twice",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "override problems",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'source' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": true,
+      "critical": false,
+      "detail": "0.798 (majority baseline 0.798)"
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'log_source' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": true,
+      "critical": false,
+      "detail": "0.883 (majority baseline 0.798)"
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'signature' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": false,
+      "critical": false,
+      "detail": "0.968 (majority baseline 0.798)"
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'has_raw_log_line' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": true,
+      "critical": false,
+      "detail": "0.798 (majority baseline 0.798)"
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'agent_ip (host)' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": true,
+      "critical": false,
+      "detail": "0.830 (majority baseline 0.798)"
+    }
+  ],
+  "outputs": {
+    "answer_key": "C:\\Users\\zanks\\Downloads\\ContextSOC_pipeline_v4\\ContextSOC\\outputs\\evalset\\evalset_harrison.csv",
+    "answer_key_sha256": "083d893e8a335929b9640f8f9866e66cc47aade6db44061fe2277c2712ed65bd",
+    "agent_inputs": "C:\\Users\\zanks\\Downloads\\ContextSOC_pipeline_v4\\ContextSOC\\outputs\\evalset\\evalset_harrison.agent_inputs.jsonl",
+    "agent_inputs_sha256": "06a4b759ebd570ac53a41c1eec3f52d28010fc5d04299e937cd40b9d253882a4"
+  },
+  "backups": []
+}

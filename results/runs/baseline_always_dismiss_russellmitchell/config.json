@@ -1,0 +1,13 @@
+{
+  "run_name": "baseline_always_dismiss_russellmitchell",
+  "scenario": "russellmitchell",
+  "inputs": ".\\outputs\\evalset\\evalset_russellmitchell.agent_inputs.jsonl",
+  "model": "baseline:always_dismiss",
+  "mode": "baseline",
+  "think": null,
+  "temperature": null,
+  "seed": null,
+  "inputs_role": "dev",
+  "fit_key": null,
+  "created_utc": "2026-12-07T22:02:08+00:00"
+}

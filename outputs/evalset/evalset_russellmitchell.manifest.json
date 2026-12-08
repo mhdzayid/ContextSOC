@@ -1,0 +1,200 @@
+{
+  "scenario": "russellmitchell",
+  "role": "dev",
+  "seed": 20261007,
+  "result": "PASSED",
+  "generated_at": "2026-10-15T13:55:22",
+  "runtime_s": 1.0,
+  "inputs": {
+    "groundtruth_csv": ".\\outputs\\groundtruth\\groundtruth_russellmitchell.csv",
+    "groundtruth_sha256": "c981785cabe2078a2083d94eb0942229c51c2d323ece1121174d40f77c9456f5",
+    "overrides": ".\\groundtruth\\overrides.csv",
+    "overrides_sha256": "0cb462a244a15f71b55656018959d8c81cdae0398ecf5e7c7a25bf377a21e3b1",
+    "alerts_dir": ".\\data\\ait_ads"
+  },
+  "events_total": 18315,
+  "pools": {
+    "unverified_unexamined": 10459,
+    "benign_examined_other": 37,
+    "benign_examined_confusable": 21,
+    "attack_attacker_host": 100,
+    "attack_recon": 7672,
+    "adjudicated_inconclusive": 3,
+    "attack_compromise": 22,
+    "adjudicated_attack": 1
+  },
+  "excluded": {},
+  "targets": {
+    "attack_compromise_flood": 10,
+    "attack_recon": 12,
+    "attack_attacker_host": 8,
+    "benign_examined_confusable": 15,
+    "benign_examined_other": 15,
+    "unverified_unexamined": 15
+  },
+  "strata": {
+    "attack_compromise": 22,
+    "attack_compromise_flood": 0,
+    "attack_recon": 12,
+    "attack_attacker_host": 8,
+    "benign_examined_confusable": 15,
+    "benign_examined_other": 15,
+    "unverified_unexamined": 15,
+    "adjudicated_attack": 1,
+    "adjudicated_benign": 0,
+    "adjudicated_inconclusive": 3
+  },
+  "labels": {
+    "unverified": 15,
+    "benign": 30,
+    "attack": 43,
+    "inconclusive": 3
+  },
+  "label_sources": {
+    "none_outside_label_coverage": 15,
+    "publisher_convention_examined": 30,
+    "attacker_ip_rule": 8,
+    "analyst_override": 4,
+    "publisher": 34
+  },
+  "scoring": {
+    "primary": "eval_label: was the activity attack-related; rows with scored=yes",
+    "agent_output_mapping": {
+      "malicious_true_positive": "attack",
+      "benign_true_positive": "benign",
+      "false_positive": "benign",
+      "inconclusive": "inconclusive"
+    },
+    "secondary": "disposition (detector correctness: benign_true_positive vs false_positive); only rows an analyst has filled",
+    "not_scored": "eval_label 'unverified' (outside the publisher's label coverage)",
+    "report": "per stratum; never one pooled accuracy"
+  },
+  "in_sample_shortcut_diagnostics": {
+    "meaning": "accuracy of predicting each value's majority label, fitted on these same rows (resubstitution). Shows how separable the set is; it is NOT a held-out baseline result.",
+    "values": {
+      "source": 0.589,
+      "log_source": 0.712,
+      "signature": 0.849,
+      "has_raw_log_line": 0.589,
+      "agent_ip (host)": 0.753,
+      "majority_class_baseline": 0.589
+    }
+  },
+  "checks": [
+    {
+      "check": "ground truth run PASSED",
+      "ok": true,
+      "critical": true,
+      "detail": "PASSED"
+    },
+    {
+      "check": "ground truth CSV unchanged since its run (sha256)",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "alert files byte-identical to those the ground truth was built from (sha256)",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "alert IDs identical in ground truth and normaliser (same version)",
+      "ok": true,
+      "critical": true,
+      "detail": "0 differ"
+    },
+    {
+      "check": "events: every alert in exactly one event",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "events: member alerts agree on status (disagreeing events are excluded)",
+      "ok": true,
+      "critical": false,
+      "detail": "0 disagree"
+    },
+    {
+      "check": "overrides file valid",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "every override refers to an existing alert",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "agent inputs carry only normalised alert fields (no labels, strata, refs)",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "agent inputs contain no publisher label names as whole words",
+      "ok": false,
+      "critical": false,
+      "detail": "wpscan x5"
+    },
+    {
+      "check": "answer key and agent inputs have the same rows",
+      "ok": true,
+      "critical": true,
+      "detail": "91 / 91 / 91"
+    },
+    {
+      "check": "no event selected twice",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "override problems",
+      "ok": true,
+      "critical": true,
+      "detail": ""
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'source' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": true,
+      "critical": false,
+      "detail": "0.589 (majority baseline 0.589)"
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'log_source' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": true,
+      "critical": false,
+      "detail": "0.712 (majority baseline 0.589)"
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'signature' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": true,
+      "critical": false,
+      "detail": "0.849 (majority baseline 0.589)"
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'has_raw_log_line' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": true,
+      "critical": false,
+      "detail": "0.589 (majority baseline 0.589)"
+    },
+    {
+      "check": "in-sample shortcut diagnostic: 'agent_ip (host)' alone separates attack/benign at <= 0.90 (fitted on these same rows; not a test result)",
+      "ok": true,
+      "critical": false,
+      "detail": "0.753 (majority baseline 0.589)"
+    }
+  ],
+  "outputs": {
+    "answer_key": ".\\outputs\\evalset\\evalset_russellmitchell.csv",
+    "answer_key_sha256": "441ad2518b5aa7bc3f696ad2d529df1205cc414a6758f48ee1ea81690b05a060",
+    "agent_inputs": ".\\outputs\\evalset\\evalset_russellmitchell.agent_inputs.jsonl",
+    "agent_inputs_sha256": "7f7fdc95cf0788d6192c4ca7cf946ba5cb295002642279ecb4f8eee9f0aade55"
+  },
+  "backups": []
+}

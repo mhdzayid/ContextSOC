@@ -1,0 +1,16 @@
+# raw datasets, indexes and local runs (rebuild from Zenodo; see README)
+/data/
+/reports/
+/my_inputs/
+/outputs/*
+!/outputs/evalset/
+/outputs/evalset_rebuilt/
+*.sqlite
+*.sqlite-*
+*.bak
+*.zip
+*.partial
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/

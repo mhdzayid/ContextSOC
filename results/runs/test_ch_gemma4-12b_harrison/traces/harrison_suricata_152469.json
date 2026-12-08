@@ -1,0 +1,26 @@
+{
+ "alert_id": "harrison:suricata:152469",
+ "challenger_version": "challenger_v1",
+ "result_row": {
+  "alert_id": "harrison:suricata:152469",
+  "model": "gemma4:12b",
+  "mode": "challenge",
+  "status": "ok",
+  "verdict": "inconclusive",
+  "activity": "unknown",
+  "detector_claim": "supported",
+  "wall_s": 12.35,
+  "challenged": false,
+  "kind": "network",
+  "trigger_status": "none",
+  "trigger_total": 0,
+  "related_events": 18,
+  "related_alerts": 10,
+  "evidence_records": 29,
+  "omitted_records": 0,
+  "thesis_status": "ok",
+  "thesis_activity": "unknown",
+  "thesis_verdict": "inconclusive",
+  "thesis_wall_s": 12.35
+ }
+}

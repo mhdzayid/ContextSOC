@@ -1,0 +1,26 @@
+{
+ "alert_id": "harrison:wazuh:570692",
+ "challenger_version": "challenger_v1",
+ "result_row": {
+  "alert_id": "harrison:wazuh:570692",
+  "model": "gemma4:12b",
+  "mode": "challenge",
+  "status": "ok",
+  "verdict": "malicious_true_positive",
+  "activity": "malicious",
+  "detector_claim": "supported",
+  "wall_s": 11.89,
+  "challenged": false,
+  "kind": "auth",
+  "trigger_status": "exact_unique",
+  "trigger_total": 1,
+  "related_events": 30,
+  "related_alerts": 10,
+  "evidence_records": 52,
+  "omitted_records": 0,
+  "thesis_status": "ok",
+  "thesis_activity": "malicious",
+  "thesis_verdict": "malicious_true_positive",
+  "thesis_wall_s": 11.89
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "run_name": "ch_qwen3.5-9b_t0_s1",
+  "model": "qwen3.5:9b",
+  "scenario": "russellmitchell",
+  "inputs": "outputs/evalset/evalset_russellmitchell.agent_inputs.jsonl",
+  "index": "data/indexes/russellmitchell.sqlite",
+  "context_dir": "data/context",
+  "out_root": "outputs/runs",
+  "mode": "challenge",
+  "think": false,
+  "temperature": 0,
+  "seed": 1,
+  "num_ctx": 16384,
+  "num_predict": 2048,
+  "prompt_char_cap": 36000,
+  "ollama_url": "http://127.0.0.1:11434",
+  "timeout_s": 600,
+  "thesis_run": "outputs/runs/sp_qwen3.5-9b_t0_s1"
+}

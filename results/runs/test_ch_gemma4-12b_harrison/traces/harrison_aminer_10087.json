@@ -1,0 +1,26 @@
+{
+ "alert_id": "harrison:aminer:10087",
+ "challenger_version": "challenger_v1",
+ "result_row": {
+  "alert_id": "harrison:aminer:10087",
+  "model": "gemma4:12b",
+  "mode": "challenge",
+  "status": "ok",
+  "verdict": "inconclusive",
+  "activity": "unknown",
+  "detector_claim": "supported",
+  "wall_s": 8.64,
+  "challenged": false,
+  "kind": "web",
+  "trigger_status": "not_found",
+  "trigger_total": 0,
+  "related_events": 0,
+  "related_alerts": 9,
+  "evidence_records": 10,
+  "omitted_records": 0,
+  "thesis_status": "ok",
+  "thesis_activity": "unknown",
+  "thesis_verdict": "inconclusive",
+  "thesis_wall_s": 8.64
+ }
+}

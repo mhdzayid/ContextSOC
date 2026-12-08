@@ -1,0 +1,13 @@
+{
+  "run_name": "baseline_signature_fit_harrison",
+  "scenario": "harrison",
+  "inputs": ".\\outputs\\evalset\\evalset_harrison.agent_inputs.jsonl",
+  "model": "baseline:signature_fit",
+  "mode": "baseline",
+  "think": null,
+  "temperature": null,
+  "seed": null,
+  "inputs_role": "test",
+  "fit_key": ".\\outputs\\evalset\\evalset_russellmitchell.csv",
+  "created_utc": "2026-12-08T06:45:35+00:00"
+}

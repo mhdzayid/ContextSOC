@@ -1,0 +1,54 @@
+{
+  "key": ".\\outputs\\evalset\\evalset_harrison.csv",
+  "cluster_info": {
+    "clusters": 43,
+    "largest_cluster": 11,
+    "largest_cluster_signature": "AMiner: New event type."
+  },
+  "bootstrap": 10000,
+  "runs": {},
+  "stability": {
+    "runs": 4,
+    "per_run": {
+      "test_ch_gemma4-12b_harrison_t07_s1": {
+        "attacks_missed": 0.013333333333333334,
+        "benign_closed": 0.47368421052631576
+      },
+      "test_ch_gemma4-12b_harrison_t07_s2": {
+        "attacks_missed": 0.05333333333333334,
+        "benign_closed": 0.42105263157894735
+      },
+      "test_ch_gemma4-12b_harrison_t07_s3": {
+        "attacks_missed": 0.04,
+        "benign_closed": 0.47368421052631576
+      },
+      "test_ch_gemma4-12b_harrison_t07_s4": {
+        "attacks_missed": 0.04,
+        "benign_closed": 0.47368421052631576
+      }
+    },
+    "attacks_missed_range": [
+      0.013333333333333334,
+      0.05333333333333334
+    ],
+    "benign_closed_range": [
+      0.42105263157894735,
+      0.47368421052631576
+    ],
+    "alerts_with_flips": 9,
+    "alerts_total": 109,
+    "flips_by_label": {
+      "unverified": 3,
+      "benign": 3,
+      "attack": 3
+    },
+    "flipped_attacks": [
+      "harrison:aminer:10093",
+      "harrison:aminer:10100",
+      "harrison:aminer:10137"
+    ],
+    "attacks_missed_in_every_run": [
+      "harrison:aminer:10102"
+    ]
+  }
+}

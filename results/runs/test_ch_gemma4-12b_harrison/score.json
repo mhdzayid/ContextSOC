@@ -1,0 +1,289 @@
+{
+  "activity": {
+    "mapping": "activity",
+    "rows_in_key": 109,
+    "rows_with_result": 109,
+    "attack_missed": {
+      "k": 3,
+      "n": 75,
+      "rate": 0.04,
+      "ci95": [
+        0.013695816001486477,
+        0.11113168623083756
+      ]
+    },
+    "benign_closed": {
+      "k": 9,
+      "n": 19,
+      "rate": 0.47368421052631576,
+      "ci95": [
+        0.27329505487448547,
+        0.6829251748817489
+      ]
+    },
+    "ambiguous_signatures": [
+      "AMiner: New service_start parameter combination in Audit logs.",
+      "AMiner: New service_stop parameter combination in Audit logs."
+    ],
+    "ambiguous_attack_missed": {
+      "k": 1,
+      "n": 3,
+      "rate": 0.3333333333333333,
+      "ci95": [
+        0.0614903152761605,
+        0.7923450448735121
+      ]
+    },
+    "ambiguous_benign_closed": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci95": [
+        0.5100999795960008,
+        1.0
+      ]
+    },
+    "attack_called_attack": {
+      "k": 66,
+      "n": 75,
+      "rate": 0.88,
+      "ci95": [
+        0.7874015748031495,
+        0.9355670103092784
+      ]
+    },
+    "abstain_on_scored": {
+      "k": 13,
+      "n": 94,
+      "rate": 0.13829787234042554,
+      "ci95": [
+        0.08263699831631924,
+        0.22236210227075212
+      ]
+    },
+    "analyst_load_on_scored": {
+      "k": 82,
+      "n": 94,
+      "rate": 0.8723404255319149,
+      "ci95": [
+        0.7899995060049553,
+        0.9254425963318832
+      ]
+    },
+    "non_ok_rows": 0,
+    "status_counts": {
+      "ok": 109
+    },
+    "strata": {
+      "adjudicated_attack": {
+        "n": 1,
+        "escalate": 1,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 1
+      },
+      "attack_attacker_host": {
+        "n": 8,
+        "escalate": 8,
+        "abstain": 2,
+        "non_ok": 0,
+        "label:attack": 8
+      },
+      "attack_compromise": {
+        "n": 44,
+        "escalate": 41,
+        "abstain": 4,
+        "non_ok": 0,
+        "label:attack": 44,
+        "dismiss": 3
+      },
+      "attack_compromise_flood": {
+        "n": 10,
+        "escalate": 10,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 10
+      },
+      "attack_recon": {
+        "n": 12,
+        "escalate": 12,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 12
+      },
+      "benign_examined_confusable": {
+        "n": 4,
+        "dismiss": 4,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:benign": 4
+      },
+      "benign_examined_other": {
+        "n": 15,
+        "dismiss": 5,
+        "abstain": 7,
+        "non_ok": 0,
+        "label:benign": 15,
+        "escalate": 10
+      },
+      "unverified_unexamined": {
+        "n": 15,
+        "escalate": 8,
+        "abstain": 6,
+        "non_ok": 0,
+        "label:unverified": 15,
+        "dismiss": 7
+      }
+    },
+    "cost": {
+      "wall_s_median": 12.3,
+      "wall_s_total": 1426.3,
+      "prompt_tokens_median": null,
+      "output_tokens_median": null
+    }
+  },
+  "verdict": {
+    "mapping": "verdict",
+    "rows_in_key": 109,
+    "rows_with_result": 109,
+    "attack_missed": {
+      "k": 3,
+      "n": 75,
+      "rate": 0.04,
+      "ci95": [
+        0.013695816001486477,
+        0.11113168623083756
+      ]
+    },
+    "benign_closed": {
+      "k": 9,
+      "n": 19,
+      "rate": 0.47368421052631576,
+      "ci95": [
+        0.27329505487448547,
+        0.6829251748817489
+      ]
+    },
+    "ambiguous_signatures": [
+      "AMiner: New service_start parameter combination in Audit logs.",
+      "AMiner: New service_stop parameter combination in Audit logs."
+    ],
+    "ambiguous_attack_missed": {
+      "k": 1,
+      "n": 3,
+      "rate": 0.3333333333333333,
+      "ci95": [
+        0.0614903152761605,
+        0.7923450448735121
+      ]
+    },
+    "ambiguous_benign_closed": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci95": [
+        0.5100999795960008,
+        1.0
+      ]
+    },
+    "attack_called_attack": {
+      "k": 66,
+      "n": 75,
+      "rate": 0.88,
+      "ci95": [
+        0.7874015748031495,
+        0.9355670103092784
+      ]
+    },
+    "abstain_on_scored": {
+      "k": 13,
+      "n": 94,
+      "rate": 0.13829787234042554,
+      "ci95": [
+        0.08263699831631924,
+        0.22236210227075212
+      ]
+    },
+    "analyst_load_on_scored": {
+      "k": 82,
+      "n": 94,
+      "rate": 0.8723404255319149,
+      "ci95": [
+        0.7899995060049553,
+        0.9254425963318832
+      ]
+    },
+    "non_ok_rows": 0,
+    "status_counts": {
+      "ok": 109
+    },
+    "strata": {
+      "adjudicated_attack": {
+        "n": 1,
+        "escalate": 1,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 1
+      },
+      "attack_attacker_host": {
+        "n": 8,
+        "escalate": 8,
+        "abstain": 2,
+        "non_ok": 0,
+        "label:attack": 8
+      },
+      "attack_compromise": {
+        "n": 44,
+        "escalate": 41,
+        "abstain": 4,
+        "non_ok": 0,
+        "label:attack": 44,
+        "dismiss": 3
+      },
+      "attack_compromise_flood": {
+        "n": 10,
+        "escalate": 10,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 10
+      },
+      "attack_recon": {
+        "n": 12,
+        "escalate": 12,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:attack": 12
+      },
+      "benign_examined_confusable": {
+        "n": 4,
+        "dismiss": 4,
+        "abstain": 0,
+        "non_ok": 0,
+        "label:benign": 4
+      },
+      "benign_examined_other": {
+        "n": 15,
+        "dismiss": 5,
+        "abstain": 7,
+        "non_ok": 0,
+        "label:benign": 15,
+        "escalate": 10
+      },
+      "unverified_unexamined": {
+        "n": 15,
+        "escalate": 8,
+        "abstain": 6,
+        "non_ok": 0,
+        "label:unverified": 15,
+        "dismiss": 7
+      }
+    },
+    "cost": {
+      "wall_s_median": 12.3,
+      "wall_s_total": 1426.3,
+      "prompt_tokens_median": null,
+      "output_tokens_median": null
+    }
+  },
+  "key": ".\\outputs\\evalset\\evalset_harrison.csv"
+}

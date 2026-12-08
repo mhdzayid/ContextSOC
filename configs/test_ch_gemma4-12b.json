@@ -1,0 +1,19 @@
+{
+  "run_name": "test_ch_gemma4-12b_harrison",
+  "model": "gemma4:12b",
+  "scenario": "harrison",
+  "inputs": "outputs/evalset/evalset_harrison.agent_inputs.jsonl",
+  "index": "data/indexes/harrison.sqlite",
+  "context_dir": "data/context",
+  "out_root": "outputs/runs",
+  "mode": "challenge",
+  "think": false,
+  "temperature": 0,
+  "seed": 1,
+  "num_ctx": 16384,
+  "num_predict": 2048,
+  "prompt_char_cap": 36000,
+  "ollama_url": "http://127.0.0.1:11434",
+  "timeout_s": 600,
+  "thesis_run": "outputs/runs/test_sp_gemma4-12b_harrison"
+}

@@ -1,0 +1,26 @@
+{
+ "alert_id": "harrison:aminer:602",
+ "challenger_version": "challenger_v1",
+ "result_row": {
+  "alert_id": "harrison:aminer:602",
+  "model": "gemma4:12b",
+  "mode": "challenge",
+  "status": "ok",
+  "verdict": "malicious_true_positive",
+  "activity": "malicious",
+  "detector_claim": "supported",
+  "wall_s": 10.14,
+  "challenged": false,
+  "kind": "dns",
+  "trigger_status": "exact_unique",
+  "trigger_total": 1,
+  "related_events": 10,
+  "related_alerts": 5,
+  "evidence_records": 17,
+  "omitted_records": 0,
+  "thesis_status": "ok",
+  "thesis_activity": "malicious",
+  "thesis_verdict": "malicious_true_positive",
+  "thesis_wall_s": 10.14
+ }
+}

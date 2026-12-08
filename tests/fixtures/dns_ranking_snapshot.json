@@ -1,0 +1,51 @@
+{
+  "source": "User-exported russellmitchell_v10_check.zip; already budgeted/excerpted output, not a full-index replay",
+  "query": "prod-rotation-v2.guce.aws.oath.cloud",
+  "events": [
+    {
+      "ref": "vpn/logs/suricata/eve.json:53519",
+      "host": "vpn",
+      "family": "suricata|eve.json",
+      "ts": 1642848307.112935,
+      "ts_utc": "2022-01-22T10:45:07.112935Z",
+      "ts_method": "json_iso",
+      "text": "{\"timestamp\":\"2022-01-22T10:45:07.112935+0000\",\"flow_id\":1103827536427303,\"in_iface\":\"ens3\",\"event_type\":\"alert\",\"src_ip\":\"172.19.131.174\",\"src_port\":51089,\"dest_ip\":\"172.19.128.1\",\"dest_port\":53,\"proto\":\"UDP\",\"tx_id\":0,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":2027865,\"rev\":4,\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"category\":\"Potentially Bad Traffic\",\"severity\":2,\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"created_at\":[\"2019_08_13\"],\"deployment\":[\"Perimeter\"],\"former_category\":[\"INFO\"],\"signature_severity\":[\"Major\"],\"updated_at\":[\"2020_09_17\"]}},\"dns\":{\"query\":[{\"type\":\"query\",\"id\":18511,\"rrname\":\"prod-rotation-v2.guce.aws.oath.cloud\",\"rrtype\":\"AAAA\",\"tx_id\":0}]},\"app_proto\":\"dns\",\"flow\":{\"pkts_toserver\":1,\"pkts_toclient\":0,\"bytes_toserver\":107,\"bytes_toclient\":0,\"start\":\"2022-01-22T10:45:07.112935+0000\"}}",
+      "dt_from_alert_s": 0.0,
+      "link": "infrastructure_ip_only"
+    },
+    {
+      "ref": "vpn/logs/suricata/fast.log:745",
+      "host": "vpn",
+      "family": "suricata|fast.log",
+      "ts": 1642848307.112935,
+      "ts_utc": "2022-01-22T10:45:07.112935Z",
+      "ts_method": "suricata_fast_naive_utc",
+      "text": "01/22/2022-10:45:07.112935  [**] [1:2027865:4] ET INFO Observed DNS Query to .cloud TLD [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 172.19.131.174:51089 -> 172.19.128.1:53",
+      "dt_from_alert_s": 0.0,
+      "link": "infrastructure_ip_only"
+    },
+    {
+      "ref": "vpn/logs/suricata/eve.json:53518",
+      "host": "vpn",
+      "family": "suricata|eve.json",
+      "ts": 1642848307.111006,
+      "ts_utc": "2022-01-22T10:45:07.111006Z",
+      "ts_method": "json_iso",
+      "text": "{\"timestamp\":\"2022-01-22T10:45:07.111006+0000\",\"flow_id\":486133929855765,\"in_iface\":\"ens3\",\"event_type\":\"dns\",\"src_ip\":\"172.19.131.174\",\"src_port\":46806,\"dest_ip\":\"172.19.128.1\",\"dest_port\":53,\"proto\":\"UDP\",\"dns\":{\"version\":2,\"type\":\"answer\",\"id\":13330,\"flags\":\"8180\",\"qr\":true,\"rd\":true,\"ra\":true,\"rrname\":\"consent.yahoo.com\",\"rrtype\":\"AAAA\",\"rcode\":\"NOERROR\",\"answers\":[{\"rrname\":\"consent.yahoo.com\",\"rrtype\":\"CNAME\",\"ttl\":1578,\"rdata\":\"real.rotation.guce.aws.oath.cloud\"},{\"rrname\":\"real.rotation.guce.aws.oath.cloud\",\"rrtype\":\"CNAME\",\"ttl\":60,\"rdata\":\"prod-rotation-v2.guce.aws.oath.cloud\"}],\"grouped\":{\"CNAME\":[\"real.rotation.guce.aws.oath.cloud\",\"prod-rotation-v2.guce.aws.oath.cloud\"]},\"authorities\":[{\"rrname\":\"guce.aws.oath.cloud\",\"rrtype\":\"SOA\",\"ttl\":900,\"soa\":{\"mname\":\"ns-877.awsdns-45.net\",\"rname\":\"awsdns-hostmaster.amazon.com\",\"serial\":1,\"refresh\":7200,\"retry\":900,\"expire\":1209600,\"minimum\":86400}}]}}",
+      "dt_from_alert_s": -0.002,
+      "link": "infrastructure_ip_only"
+    },
+    {
+      "ref": "vpn/logs/suricata/eve.json:53517",
+      "host": "vpn",
+      "family": "suricata|eve.json",
+      "ts": 1642848307.095581,
+      "ts_utc": "2022-01-22T10:45:07.095581Z",
+      "ts_method": "json_iso",
+      "text": "{\"timestamp\":\"2022-01-22T10:45:07.095581+0000\",\"flow_id\":1712832424167599,\"in_iface\":\"ens3\",\"event_type\":\"dns\",\"src_ip\":\"172.19.131.174\",\"src_port\":54294,\"dest_ip\":\"172.19.128.1\",\"dest_port\":53,\"proto\":\"UDP\",\"dns\":{\"version\":2,\"type\":\"answer\",\"id\":62705,\"flags\":\"8180\",\"qr\":true,\"rd\":true,\"ra\":true,\"rrname\":\"consent.yahoo.com\",\"rrtype\":\"A\",\"rcode\":\"NOERROR\",\"answers\":[{\"rrname\":\"consent.yahoo.com\",\"rrtype\":\"CNAME\",\"ttl\":1609,\"rdata\":\"real.rotation.guce.aws.oath.cloud\"},{\"rrname\":\"real.rotation.guce.aws.oath.cloud\",\"rrtype\":\"CNAME\",\"ttl\":3,\"rdata\":\"prod-rotation-v2.guce.aws.oath.cloud\"},{\"rrname\":\"prod-rotation-v2.guce.aws.oath.cloud\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"52.16.63.57\"},{\"rrname\":\"prod-rotation-v2.guce.aws.oath.cloud\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"52.211.211.116\"},{\"rrname\":\"prod-rotation-v2.guce.aws.oath.cloud\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"54.194.213.98\"},{\"rrname\":\"prod-rotation-v2.guce.aws.oath.cloud\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"34.251.136.131\"},{\"rrname\":\"prod-rotation-v2.guce.aws.oath.cloud\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"52.213.200.167\"},{\"rrname\":\"prod-rotation-v2.guce.aws.oath.cloud\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"34.255.212.81\"},{\"rrname\":\"prod-rotation-v2.guce.aws.oath.cloud\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"63.34.23.166\"},{\"rrname\":\"prod-rotation-v2.guce.aws.oath.cloud\",\"rrtype\":\"A\",\"ttl\":60,\"rdata\":\"34.243.113.190\"}],\"grouped\":{\"CNAME\":[\"real.rotation.guce.aws.oath.cloud\",\"prod-rotation-v2.guce.aws.oath.cloud\"],\"A\":[\"52.16.63.57\",\"52.211.211.116\",\"54.19 ...[excerpt: 95 more chars at ref]",
+      "dt_from_alert_s": -0.017,
+      "link": "infrastructure_ip_only",
+      "text_excerpted": true
+    }
+  ]
+}

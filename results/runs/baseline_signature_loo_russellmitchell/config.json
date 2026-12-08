@@ -1,0 +1,13 @@
+{
+  "run_name": "baseline_signature_loo_russellmitchell",
+  "scenario": "russellmitchell",
+  "inputs": ".\\outputs\\evalset\\evalset_russellmitchell.agent_inputs.jsonl",
+  "model": "baseline:signature_loo",
+  "mode": "baseline",
+  "think": null,
+  "temperature": null,
+  "seed": null,
+  "inputs_role": "dev",
+  "fit_key": null,
+  "created_utc": "2026-12-07T22:02:08+00:00"
+}

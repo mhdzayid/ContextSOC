@@ -1,0 +1,189 @@
+{
+  "key": ".\\outputs\\evalset\\evalset_harrison.csv",
+  "cluster_info": {
+    "clusters": 43,
+    "largest_cluster": 11,
+    "largest_cluster_signature": "AMiner: New event type."
+  },
+  "bootstrap": 10000,
+  "runs": {
+    "fix1_ch_gemma4-12b_harrison": {
+      "attacks_missed": {
+        "k": 5,
+        "n": 75,
+        "rate": 0.067,
+        "wilson95": [
+          0.029,
+          0.147
+        ],
+        "cluster95": [
+          0.013,
+          0.13
+        ]
+      },
+      "benign_closed": {
+        "k": 10,
+        "n": 19,
+        "rate": 0.526,
+        "wilson95": [
+          0.317,
+          0.727
+        ],
+        "cluster95": [
+          0.235,
+          0.8
+        ]
+      },
+      "npv": {
+        "k": 10,
+        "n": 15,
+        "rate": 0.667,
+        "wilson95": [
+          0.417,
+          0.848
+        ]
+      },
+      "closures_that_were_attacks": {
+        "k": 5,
+        "n": 15,
+        "rate": 0.333,
+        "wilson95": [
+          0.152,
+          0.583
+        ]
+      },
+      "load_all_rows": {
+        "k": 86,
+        "n": 109,
+        "rate": 0.789,
+        "wilson95": [
+          0.703,
+          0.855
+        ]
+      },
+      "load_scored_rows": {
+        "k": 79,
+        "n": 94,
+        "rate": 0.84,
+        "wilson95": [
+          0.753,
+          0.901
+        ]
+      },
+      "per_100_alerts_all_rows": {
+        "closed": 21.1,
+        "closed_attacks": 4.6
+      },
+      "cost": {
+        "wall_s_median": 13.5,
+        "wall_s_p90": 18.86,
+        "wall_min_total": 25.3,
+        "reviewer_calls": 33,
+        "prompt_tokens_median": null
+      },
+      "vs_ref": {
+        "missed_diff": -0.213,
+        "missed_diff_cluster95": [
+          -0.478,
+          0.044
+        ],
+        "closed_diff": -0.105,
+        "closed_diff_cluster95": [
+          -0.455,
+          0.267
+        ]
+      },
+      "model": "gemma4:12b",
+      "mode": "challenge"
+    },
+    "test_ch_gemma4-12b_harrison": {
+      "attacks_missed": {
+        "k": 3,
+        "n": 75,
+        "rate": 0.04,
+        "wilson95": [
+          0.014,
+          0.111
+        ],
+        "cluster95": [
+          0.0,
+          0.088
+        ]
+      },
+      "benign_closed": {
+        "k": 9,
+        "n": 19,
+        "rate": 0.474,
+        "wilson95": [
+          0.273,
+          0.683
+        ],
+        "cluster95": [
+          0.188,
+          0.75
+        ]
+      },
+      "npv": {
+        "k": 9,
+        "n": 12,
+        "rate": 0.75,
+        "wilson95": [
+          0.468,
+          0.911
+        ]
+      },
+      "closures_that_were_attacks": {
+        "k": 3,
+        "n": 12,
+        "rate": 0.25,
+        "wilson95": [
+          0.089,
+          0.532
+        ]
+      },
+      "load_all_rows": {
+        "k": 90,
+        "n": 109,
+        "rate": 0.826,
+        "wilson95": [
+          0.744,
+          0.885
+        ]
+      },
+      "load_scored_rows": {
+        "k": 82,
+        "n": 94,
+        "rate": 0.872,
+        "wilson95": [
+          0.79,
+          0.925
+        ]
+      },
+      "per_100_alerts_all_rows": {
+        "closed": 17.4,
+        "closed_attacks": 2.8
+      },
+      "cost": {
+        "wall_s_median": 12.3,
+        "wall_s_p90": 17.78,
+        "wall_min_total": 23.8,
+        "reviewer_calls": 28,
+        "prompt_tokens_median": null
+      },
+      "vs_ref": {
+        "missed_diff": -0.24,
+        "missed_diff_cluster95": [
+          -0.494,
+          0.0
+        ],
+        "closed_diff": -0.158,
+        "closed_diff_cluster95": [
+          -0.529,
+          0.226
+        ]
+      },
+      "model": "gemma4:12b",
+      "mode": "challenge"
+    }
+  }
+}

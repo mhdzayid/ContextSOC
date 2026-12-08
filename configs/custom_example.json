@@ -1,0 +1,18 @@
+{
+  "run_name": "custom_rm_sample20",
+  "model": "gemma4:12b",
+  "scenario": "russellmitchell",
+  "inputs": "my_inputs/rm_sample20.agent_inputs.jsonl",
+  "index": "data/indexes/russellmitchell.sqlite",
+  "context_dir": "data/context",
+  "out_root": "outputs/runs",
+  "mode": "single_pass",
+  "think": false,
+  "temperature": 0,
+  "seed": 1,
+  "num_ctx": 16384,
+  "num_predict": 2048,
+  "prompt_char_cap": 36000,
+  "ollama_url": "http://127.0.0.1:11434",
+  "timeout_s": 600
+}

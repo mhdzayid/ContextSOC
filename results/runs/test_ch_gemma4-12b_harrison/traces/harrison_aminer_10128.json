@@ -1,0 +1,26 @@
+{
+ "alert_id": "harrison:aminer:10128",
+ "challenger_version": "challenger_v1",
+ "result_row": {
+  "alert_id": "harrison:aminer:10128",
+  "model": "gemma4:12b",
+  "mode": "challenge",
+  "status": "ok",
+  "verdict": "inconclusive",
+  "activity": "unknown",
+  "detector_claim": "supported",
+  "wall_s": 9.77,
+  "challenged": false,
+  "kind": "audit",
+  "trigger_status": "audit_event",
+  "trigger_total": 1,
+  "related_events": 4,
+  "related_alerts": 10,
+  "evidence_records": 16,
+  "omitted_records": 0,
+  "thesis_status": "ok",
+  "thesis_activity": "unknown",
+  "thesis_verdict": "inconclusive",
+  "thesis_wall_s": 9.77
+ }
+}
