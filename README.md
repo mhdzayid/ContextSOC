@@ -7,7 +7,11 @@ before any alert is closed. Everything else goes to an analyst.
 
 It is built and tested on two public datasets from the AIT Austrian Institute of Technology:
 **AIT-LDSv2** (the raw logs of a simulated company network under attack) and **AIT-ADS** (the
-alerts raised on those logs). Both roles run locally on a laptop GPU (gemma4:12b via Ollama),
+alerts raised on those logs). Few public alert datasets exist, and most are outdated,
+oversimplified, drawn from a single source or missing ground truth. These two give realistic SOC
+conditions (alerts from three different detectors, multi-step attacks hidden among false
+positives caused by simulated normal users) together with the raw logs and line-level labels
+needed to check every decision. Both roles run locally on a laptop GPU (gemma4:12b via Ollama),
 with no cloud calls.
 
 ## Why an AI SOC
@@ -15,29 +19,25 @@ with no cloud calls.
 Attackers now use AI to automate reconnaissance, phishing and exploit development, and
 attacks move faster than people can triage them. CrowdStrike's *Agentic SOC Guide* reports
 that AI-enabled adversaries increased attacks by 89% year over year, and that the fastest
-eCrime breakout time in 2025 was 27 seconds (citing its 2026 Global Threat Report). Its
-argument: a SOC that runs at human speed cannot keep up, so AI agents should take over the
-high-volume work, starting with alert triage, while analysts stay in command.
+eCrime breakout time in 2025 was 27 seconds (citing its 2026 Global Threat Report). A SOC
+that runs at human speed cannot keep up, so the guide argues for AI agents that take over
+high-volume work while analysts stay in command.
 
-ContextSOC is a small, measured version of that first step: an AI triage agent with the
-safeguards the guide asks for.
+ContextSOC follows three points from the guide:
 
-| The guide's principle | In ContextSOC |
-|---|---|
-| Automate triage: add context to alerts and suppress false positives, while humans validate escalations | An evidence bundle per alert; benign alerts can be closed (9 of 19 on the test), and anything uncertain goes to an analyst |
-| Keep humans in command: bounded autonomy, recommending kept apart from acting | The system only recommends dismiss or escalate and never acts on hosts; a dismissal needs two independent model calls to agree |
-| Every decision explainable and traceable to its data | Each finding cites evidence records, and every prompt and answer is saved in `results/` |
-| Rule-based automation for deterministic tasks, agents for context-dependent ones | A signature lookup is the rules baseline: fine on familiar alerts, but on a new network it missed 21 of 75 attacks, against 3 for the model |
-| Measure fewer missed detections and fewer false positives | Attacks missed and benign alerts closed are the two headline metrics, on a held-out scenario |
-| Protect the AI itself, for example against prompt injection | Not yet tested; on the roadmap |
-| Investigation and correlation also have high automation potential | The 3 remaining misses are a correlation problem; incident grouping is version 2 |
-
-The guide describes a whole platform: many cooperating agents, threat intelligence and
-automated response across real enterprise data. ContextSOC covers one step, alert triage,
-with two model roles, on a simulated network, running on a laptop.
+- **Triage first.** The guide names alert triage as the first task to automate: AI adds
+  context and filters out false positives, analysts check what is escalated. ContextSOC
+  gathers the evidence for each alert, closes only what two model calls agree is benign, and
+  sends everything else to an analyst.
+- **Explainable, recommending, not acting.** Every decision cites the evidence behind it,
+  every prompt and answer is saved, and the system only recommends; it never acts on a host.
+- **Rules where rules work.** The guide keeps rule-based automation for predictable tasks.
+  ContextSOC's results show the limit: a signature lookup handled familiar alerts but missed
+  21 of 75 attacks on a new network, against 3 for the model.
 
 Source: CrowdStrike, [*The Agentic SOC Guide: A Four-Step Journey to AI-Powered Security
 Operations*](https://www.crowdstrike.com/en-us/resources/guides/agentic-soc-guide-journey-to-ai-powered-secops/), 2026.
+
 ## Result
 
 Tested once on a held-out scenario, with the test design registered before the run:
@@ -52,6 +52,18 @@ Tested once on a held-out scenario, with the test design registered before the r
 Against the signature lookup: p = 0.011 (exact McNemar). The reviewer caught 6 attacks and
 lost none (p = 0.031). About 12 s per alert on an RTX 5080 Laptop GPU. Full tables:
 [docs/RESULTS.md](docs/RESULTS.md).
+
+**Other models tried.** gemma4:12b was the only model that both caught attacks and closed
+benign alerts:
+
+- **qwen3:8b** answered "unknown" or gave invalid output on 71 of 73 dev alerts, so it
+  escalated almost everything.
+- **qwen3.5:9b** missed 12 of 75 test attacks on its own. As a reviewer it blocked nearly
+  every dismissal (0 of 19 benign test alerts closed), which is no better than escalating
+  everything.
+- **gemma4:26b and gpt-oss:20b** as reviewers (dev set only) missed the same number of
+  attacks as gemma4:12b reviewing itself (3 of 43) and closed about as many benign alerts
+  (17 and 20 of 30), so the larger, slower models gave no clear gain.
 
 ## How it works
 
@@ -85,10 +97,6 @@ Details: [docs/DESIGN.md](docs/DESIGN.md).
 - The system, comparisons and expected results were registered before the test, with
   hashes of the files that shape the result. `python -m evaluation.prereg --check`
   confirms they are unchanged.
-- Every result sits next to rule-only baselines, with Wilson intervals, exact McNemar tests
-  and a bootstrap over detector signatures. Clustered by signature, the miss-rate
-  difference against the lookup is -0.24 [-0.49, 0.00]: the advantage holds, but only
-  moderately.
 
 ## Run it
 
@@ -132,32 +140,23 @@ preregistration/   the registration and its addenda
 - Untested: prompt injection through attacker-controlled log fields, other model families,
   use by real analysts.
 
-## Scope
+## Scope and next steps
 
-ContextSOC covers triage only: gathering evidence, judging the alert and deciding whether to
-dismiss or escalate. Detection, response and case management are out of scope.
+ContextSOC covers alert triage: gathering evidence, judging each alert and deciding whether
+to dismiss or escalate it. Threat intelligence is left out for now. The datasets come from a
+simulated network, so their IP addresses and domains are not real-world infrastructure and
+reputation lookups would return nothing meaningful. I plan to add threat-intel enrichment once
+I have real-world data to test it on.
 
-Threat intelligence is deliberately left out of this version. The datasets come from a
-simulated network, so their IP addresses, domains and hosts are not real-world
-infrastructure: reputation feeds and indicator lookups would return nothing meaningful, and
-any match would be coincidence. On real traffic, threat-intel enrichment (IP and domain
-reputation, known indicators, campaign context) is likely one of the most useful additions,
-and it would fit in as one more source in the evidence bundle.
+I am currently working on the two problems the results point to:
 
-## Next
+1. **Fewer false positives.** Alert fatigue from false positives is one of the biggest
+   problems in a SOC. Today the system closes 9 of the 19 benign test alerts; the aim is to
+   close more without missing more attacks.
+2. **Correlation.** Judging each alert together with the alerts around it, which is what the
+   3 missed attacks needed.
 
-1. Case context and incident grouping, so a follow-on event is judged with the alert that
-   came before it.
-2. A new registered test on a third scenario (wardbeck).
-3. A prompt-injection test on attacker-controlled fields.
-4. The log index as a read-only MCP server with the time cutoff enforced server-side.
-
-## Related work
-
-The task and the separate-context review follow Tsegai et al., *From Investigation Failures
-to Reliable SOC Agents* (arXiv:2610.10608), on the same datasets. This project uses local
-models, a held-out scenario, only publisher-labelled sources and rule-only baselines; why
-the baseline matters is in [docs/DESIGN.md](docs/DESIGN.md#why-every-result-has-a-signature-baseline).
+Each change will be tested on a scenario the system has not seen (wardbeck).
 
 ## Data and licence
 
@@ -171,5 +170,5 @@ included. Please cite:
 - M. Landauer, F. Skopik, M. Wurzenberger. *Introducing a New Alert Data Set for Multi-Step
   Attack Analysis.* CSET 2024. [doi:10.1145/3675741.3675748](https://doi.org/10.1145/3675741.3675748)
 
-Built with the help of AI coding assistants. Every experiment ran on the author's laptop;
-the traces are in `results/`.
+Built with the help of AI coding assistants. Every experiment ran on my laptop; the traces
+are in `results/`.
