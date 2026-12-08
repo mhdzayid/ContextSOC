@@ -1,8 +1,16 @@
 # ContextSOC
 
-Local LLM triage for SOC alerts. For each alert, a 12B model on a laptop GPU reads the
-surrounding logs and decides whether an analyst needs to see it. An alert is closed only if
-a second, independent model call agrees it is benign.
+ContextSOC is a prototype of the alert-triage step in an AI-assisted SOC. It takes alerts
+from the detectors (Wazuh, Suricata, AMiner), gathers the related log evidence, and uses two
+LLM roles: an **investigator** that judges each alert, and a **reviewer** that must agree
+before any alert is closed. Everything else goes to an analyst.
+
+It is built and tested on two public datasets from the AIT Austrian Institute of Technology:
+**AIT-LDSv2** (the raw logs of a simulated company network under attack) and **AIT-ADS** (the
+alerts raised on those logs). Both roles run locally on a laptop GPU (gemma4:12b via Ollama),
+with no cloud calls.
+
+## Result
 
 Tested once on a held-out scenario, with the test design registered before the run:
 
@@ -14,8 +22,8 @@ Tested once on a held-out scenario, with the test design registered before the r
 | escalate everything | 0/75 | 0/19 | - |
 
 Against the signature lookup: p = 0.011 (exact McNemar). The reviewer caught 6 attacks and
-lost none (p = 0.031). About 12 s per alert on an RTX 5080 Laptop GPU, with no cloud calls.
-Full tables: [docs/RESULTS.md](docs/RESULTS.md).
+lost none (p = 0.031). About 12 s per alert on an RTX 5080 Laptop GPU. Full tables:
+[docs/RESULTS.md](docs/RESULTS.md).
 
 ## How it works
 
@@ -39,14 +47,6 @@ flowchart LR
 4. Unknown, disagreement, invalid output or a failed call all escalate.
 
 Details: [docs/DESIGN.md](docs/DESIGN.md).
-
-## What it still misses
-
-The three missed attacks are the login session that follows a privilege escalation
-(`su` from `www-data` to a user). The system escalated the `su` alert itself, but judges
-each alert alone, so the follow-on events looked like an ordinary login. A fix that made the
-related `su` alert easier to read did not help (5/75 missed) and was reverted. The gap is
-cross-alert correlation: [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md).
 
 ## Evaluation
 
@@ -89,14 +89,32 @@ preregistration/   the registration and its addenda
 
 ## Limitations
 
+- **3 of 75 test attacks were missed**, so 3 of the 12 alerts it closed were attacks: not
+  safe for unattended auto-closing. All three are the login session that followed a
+  privilege escalation (`su` from the web-server account `www-data` to a user). The system
+  escalated the `su` alert itself, but it judges each alert alone, so the follow-on events
+  looked like an ordinary login. Making the `su` alert easier to read did not help (5/75
+  missed) and was reverted; what is missing is cross-alert correlation
+  ([docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md)).
 - Synthetic testbed data: two scenarios from one dataset family, one held-out test.
 - Only 19 benign test alerts, and the test set is 80% attacks, so closure rates are
   imprecise and the share of safe closures will not carry over to a benign-heavy queue.
-- 3 of 12 closures on the test were attacks: not safe for unattended auto-closing.
 - The reviewer is the same model as the investigator and shares some blind spots. Its
   checklist was written after reading the dev misses, so harrison is its only clean test.
 - Untested: prompt injection through attacker-controlled log fields, other model families,
   use by real analysts.
+
+## Scope
+
+ContextSOC covers triage only: gathering evidence, judging the alert and deciding whether to
+dismiss or escalate. Detection, response and case management are out of scope.
+
+Threat intelligence is deliberately left out of this version. The datasets come from a
+simulated network, so their IP addresses, domains and hosts are not real-world
+infrastructure: reputation feeds and indicator lookups would return nothing meaningful, and
+any match would be coincidence. On real traffic, threat-intel enrichment (IP and domain
+reputation, known indicators, campaign context) is likely one of the most useful additions,
+and it would fit in as one more source in the evidence bundle.
 
 ## Next
 
