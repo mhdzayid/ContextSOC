@@ -1,15 +1,7 @@
-# Phase 3: the pre-registered held-out test on harrison. Run once.
-# Run from the ContextSOC root:  powershell -ExecutionPolicy Bypass -File .\scripts\run_phase3.ps1 [-WithQwen]
-# Needs data\indexes\harrison.sqlite. Refuses to start if any registered file changed.
+# The pre-registered harrison test. Refuses to start if a registered file changed.
+# powershell -ExecutionPolicy Bypass -File .\scripts\run_phase3.ps1 [-WithQwen]   (needs data\indexes\harrison.sqlite)
 param([string]$Py = "python", [switch]$WithQwen)
-$ErrorActionPreference = 'Stop'
-
-function Step($label, [scriptblock]$sb) {
-    Write-Host "`n=== $label" -ForegroundColor Cyan
-    & $sb
-    if ($LASTEXITCODE -gt 1) { throw "$label failed with exit code $LASTEXITCODE" }
-    if ($LASTEXITCODE -eq 1) { Write-Host "$label finished with some non-ok rows (kept, scored as escalate)" -ForegroundColor Yellow }
-}
+. "$PSScriptRoot\common.ps1"
 
 Step "pre-registration check" { & $Py -m evaluation.prereg --check }
 if (-not (Test-Path .\data\indexes\harrison.sqlite)) { throw "harrison index not built yet" }
@@ -49,4 +41,4 @@ if ($WithQwen) {
         --run .\outputs\runs\test_ch_qwen3.5-9b_harrison `
         --out .\reports\phase3_harrison_reviewer_qwen }
 }
-Write-Host "`nDone. Send me reports\phase3_harrison_* and the outputs\runs\test_* folders." -ForegroundColor Green
+Write-Host "`nDone. Reports: reports\phase3_harrison_*" -ForegroundColor Green

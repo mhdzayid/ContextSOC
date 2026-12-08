@@ -1,16 +1,15 @@
 # Results
 
-Every number here is produced by `evaluation/score.py` or `evaluation/extra_metrics.py`
-from the run folders in `results/runs/`; the generated reports are in `results/reports/`.
-Decision rule for every system, baselines included: an alert is dismissed only on an
-explicit benign judgement; unknown, invalid output, errors and missing rows escalate.
-Brackets are 95% Wilson intervals unless marked "clustered" (cluster bootstrap over
-detector signatures, 10,000 resamples).
+All numbers come from `evaluation/score.py` and `evaluation/extra_metrics.py` run on
+`results/runs/`; the reports are in `results/reports/`. Every system, baselines included,
+dismisses only on an explicit benign judgement; anything else escalates. Brackets are 95%
+Wilson intervals; "clustered" means a bootstrap over detector signatures.
 
 ## 1. Held-out test: harrison (pre-registered)
 
 109 alerts: 75 attack, 19 benign, 15 unverified (shown, never scored). Registered in
-`PREREGISTRATION.md` before any harrison run.
+[preregistration/PREREGISTRATION.md](../preregistration/PREREGISTRATION.md) before any
+harrison run.
 
 | System | Attacks missed | Benign closed | NPV | Analyst load (all 109) | s/alert (median) |
 |---|---|---|---|---|---|
@@ -29,19 +28,15 @@ Paired comparisons (exact McNemar on per-alert correctness, 94 scored alerts):
 | B vs A (effect of the reviewer) | 0 | 6 | 0.031 |
 | E vs F | 8 | 12 | 0.50 |
 
-Against the pre-registered expectations: A missed far fewer attacks than C (confirmed);
-A did not close more benign alerts than C (9 vs 12; within the noise band stated in
-advance for 19 benign alerts).
+Against the registered expectations: A missed far fewer attacks than C (confirmed). A did
+not close more benign alerts than C (9 vs 12, inside the noise band stated in advance).
 
-Robustness of A vs C:
-* Miss-rate difference -0.24, clustered 95% interval [-0.49, 0.00]; A misses at least as
-  many as C in 3.5% of resamples.
-* 10 of C's 21 misses are one signature (`ET INFO Observed DNS Query to .biz TLD`). Without
-  it: A 3/65, C 11/65.
-* C also missed all 8 PAM session alerts of the compromise phase; A missed none.
-
-Signature-ambiguous alerts (signatures with both labels in the test key): only 3 attack and
-4 benign, too few to analyse.
+- Miss-rate difference A - C: -0.24, clustered interval [-0.49, 0.00]; A misses at least
+  as many as C in 3.5% of resamples.
+- 10 of C's 21 misses are one signature, `ET INFO Observed DNS Query to .biz TLD`.
+  Without it: A 3/65, C 11/65.
+- C missed all 8 PAM session alerts of the compromise phase; A missed none.
+- Only 7 test alerts have signatures seen with both labels, too few to analyse.
 
 ## 2. Stability of the registered result (addendum 1)
 
@@ -55,8 +50,8 @@ Signature-ambiguous alerts (signatures with both labels in the test key): only 3
 | temperature 0.7, seed 4 | 3/75, 9/19 | 9/75, 9/19 |
 
 Across the four sampled runs of A, 9 of 109 alerts changed decision (3 attack, 3 benign,
-3 unverified); one attack (`harrison:aminer:10102`) was missed in all four. Without the
-reviewer, 8 attacks were missed in all four.
+3 unverified). One attack (`harrison:aminer:10102`) was missed in all four; without the
+reviewer, 8 were.
 
 ## 3. Development scenario: russellmitchell
 
@@ -72,14 +67,14 @@ reviewer, 8 attacks were missed in all four.
 | **gemma4:12b + reviewer** | 3/43 = 0.07 [0.02, 0.19] | 19/30 = 0.63 | 7/73 | 3/13, 16/16 |
 | qwen3.5:9b + reviewer | 0/43 | 1/30 | 36/73 | 0/13, 1/16 |
 
-On the 29 signature-ambiguous dev alerts, gemma4:12b alone was correct on 17 alerts where
-the signature lookup was wrong, and never the reverse (exact McNemar p < 0.0001). Over all
-73 scored alerts: 17 where only gemma4:12b was correct, 8 where only the lookup was,
-p = 0.11.
+On the 29 dev alerts whose signatures occur with both labels, gemma4:12b alone was right
+on 17 where the lookup was wrong, and never the reverse (p < 0.0001). Over all 73 scored
+alerts it was 17 against 8 (p = 0.11).
 
 ## 4. Reviewer variants (dev only, exploratory)
 
-Same gemma4:12b investigator answers; only the reviewer model changes.
+Same investigator answers; only the reviewer model changes
+([report](../results/reports/explore_reviewers/report.md)).
 
 | Reviewer | Attacks missed | Benign closed | Note |
 |---|---|---|---|
@@ -88,14 +83,15 @@ Same gemma4:12b investigator answers; only the reviewer model changes.
 | gpt-oss:20b | 3/43 | 20/30 | 1 reviewer answer ran out of tokens |
 
 gpt-oss:20b missed as many attacks as gemma reviewing itself, but not the same three (2 of
-its 3 misses are signature-ambiguous alerts, against all 3 for gemma),
-which points to partly model-specific blind spots. Across dev and test, the gemma reviewer
-approved 28 of 32 correct dismissals and 6 of 15 wrong ones.
+its 3 misses are signature-ambiguous alerts, against all 3 for gemma), so the blind spots
+are partly model-specific. Across dev and test, the gemma reviewer approved 28 of 32
+correct dismissals and 6 of 15 wrong ones.
 
 ## 5. Fix 1 (post-hoc, reverted)
 
-Username repair from the raw log line plus raw excerpts on related alerts; prediction
-recorded in `PREREGISTRATION_ADDENDUM_2.md` before running.
+Username repair from the raw log line plus raw excerpts on related alerts, with the
+prediction recorded first in
+[addendum 2](../preregistration/PREREGISTRATION_ADDENDUM_2.md).
 
 | | Registered | After fix 1 |
 |---|---|---|
@@ -103,11 +99,11 @@ recorded in `PREREGISTRATION_ADDENDUM_2.md` before running.
 | harrison, B | 9/75 missed | 12/75 missed |
 | dev, A | 3/43, 19/30 | 3/43, 19/30 |
 
-Not adopted. See `docs/ERROR_ANALYSIS.md`, section 7.
+Not adopted; see [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md).
 
 ## 6. Cost
 
-On an RTX 5080 Laptop GPU (16 GB), 16k context, temperature 0: evidence bundle a fraction
-of a second; investigator median 11.5 s (p90 13.5 s); reviewer runs only on proposed dismissals
-(28 of 109 harrison alerts). Whole harrison test set: 21 min without the reviewer, 24 min
-with it. Median investigator prompt on harrison: about 9,900 tokens.
+RTX 5080 Laptop GPU (16 GB), 16k context, temperature 0. Building an evidence bundle
+takes a fraction of a second; the investigator a median 11.5 s (p90 13.5 s). The reviewer
+runs only on proposed dismissals (28 of 109 harrison alerts). The harrison set takes 21
+minutes without the reviewer and 24 with it. Median investigator prompt: about 9,900 tokens.

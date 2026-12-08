@@ -1,24 +1,10 @@
-"""Build an agent-inputs file from any alerts of a scenario, to triage your own picks.
+"""Write an agent-inputs file from alerts you pick, to triage alerts outside the eval sets.
 
-    python -m triage.make_inputs --scenario russellmitchell --sample 20 --seed 7 --out my_inputs\\rm_sample20.agent_inputs.jsonl
-    python -m triage.make_inputs --scenario russellmitchell --ids russellmitchell:wazuh:33187,russellmitchell:aminer:4040 --out my_inputs\\two.agent_inputs.jsonl
-    python -m triage.make_inputs --scenario harrison --start 2022-02-08T08:30:00Z --end 2022-02-08T08:40:00Z --out my_inputs\\h_window.agent_inputs.jsonl
+    python -m triage.make_inputs --scenario russellmitchell --sample 20 --seed 7 --out my_inputs/rm_sample20.agent_inputs.jsonl
+    python -m triage.make_inputs --scenario harrison --start 2022-02-08T08:30:00Z --end 2022-02-08T08:40:00Z --out my_inputs/h.agent_inputs.jsonl
 
-Then point a config's "inputs" at the file and run triage.run_batch. These runs
-produce decisions, not scores: arbitrary alerts have no answer key. Scored results
-come only from the frozen eval sets in outputs/evalset.
-
-AGENT-SAFE: reads only the AIT-ADS alert files through aisoc.normalise (the same
-normalised alerts the log index holds). Never reads ground truth or labels.
-
-Filters combine (all given filters must match):
-    --ids         comma-separated alert IDs, or @file with one ID per line
-    --start/--end UTC time window (ISO 8601)
-    --source      wazuh | suricata | aminer
-    --signature   case-insensitive substring of the signature
-    --sample N    then draw N at random (with --seed); otherwise all matches
-    --max         refuse more than this many alerts (default 500), to avoid
-                  starting a multi-hour run by accident (about 12 s per alert)
+Filters (--ids, --start/--end, --source, --signature) combine; --sample draws at random.
+These alerts have no answer key, so the runs give decisions, not scores.
 """
 
 from __future__ import annotations

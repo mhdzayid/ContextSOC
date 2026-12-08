@@ -1,31 +1,11 @@
-"""Additional metrics over finished runs: NPV, load, clustered intervals, cost, stability.
+"""Extra metrics over finished runs: NPV, analyst load, clustered intervals, cost, stability.
 
-    python -m evaluation.extra_metrics --run A --run B --ref C --out reports\\extra_harrison
-    python -m evaluation.extra_metrics --stability R1 R2 R3 --out reports\\stability
+    python -m evaluation.extra_metrics --run A --run B --ref C --out reports/extra_harrison
+    python -m evaluation.extra_metrics --stability R1 R2 R3 --out reports/stability
 
-EVALUATOR-ONLY. Reads the same run folders and answer key as evaluation.score and
-applies the same fixed decision rule (only an explicit benign judgement closes an
-alert; everything else escalates). It does not change, replace or re-score the
-registered evaluation.score output; it adds the measurements below.
-
-PER RUN (scored attack and benign rows; unverified/inconclusive excluded unless stated)
-    attacks missed       dismissed attacks / attacks, 95% Wilson and cluster bootstrap
-    benign closed        dismissed benign / benign, 95% Wilson and cluster bootstrap
-    NPV                  benign / all dismissed (how often a closure was safe), Wilson
-    load                 escalated / all rows in the key, and / scored rows
-    per 100 alerts       closures and attack closures per 100 alerts of this sample
-    cost                 wall seconds per alert (median, p90, total), reviewer calls
-CLUSTER BOOTSTRAP
-    Alerts are resampled in whole signatures (all rows sharing a detector
-    signature stay together), 10,000 resamples, fixed seed. Reported with the
-    number of clusters and the largest cluster. With fewer than ~20 clusters the
-    interval is rough. Wilson intervals are kept next to it because the bootstrap
-    degenerates when a cluster structure has no errors at all.
-PAIRED (--ref)
-    The same resamples give an interval for (run - ref) on both rates.
-STABILITY (--stability)
-    Several runs of one configuration (re-runs or sampled seeds): per-run rates,
-    their range, and the alerts whose decision differs across runs, split by label.
+Same decision rule as evaluation.score. The cluster bootstrap resamples whole detector
+signatures (10,000 resamples, fixed seed); Wilson intervals are kept alongside
+because the bootstrap degenerates when a cluster has no errors.
 """
 
 from __future__ import annotations

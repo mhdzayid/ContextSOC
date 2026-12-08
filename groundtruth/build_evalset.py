@@ -1,62 +1,13 @@
-"""Build the frozen evaluation set for one scenario, in two physically separate files.
+"""Build the frozen evaluation set for one scenario. Evaluator only.
 
     python -m groundtruth.build_evalset --scenario russellmitchell
 
-EVALUATOR-ONLY SCRIPT. Writes, under --out-dir (default outputs\\evalset):
-    evalset_<scenario>.csv                 EVALUATOR-ONLY answer key
-    evalset_<scenario>.agent_inputs.jsonl  WHAT THE AGENT MAY SEE: the normalised
-                                           alert, nothing derived from labels
-    evalset_<scenario>.manifest.json       seed, inputs, counts, checks, diagnostics
+Writes to outputs/evalset: evalset_<s>.csv (answer key), evalset_<s>.agent_inputs.jsonl
+(the normalised alerts the agent may see, nothing else) and evalset_<s>.manifest.json.
 
-UNIT OF EVALUATION: AN EVENT, NOT AN ALERT
-    Several alerts often describe one event (Wazuh and AMiner on the same log
-    line; query and response packets of one DNS flow). Scoring each copy would
-    count one decision several times. Alerts are grouped into events:
-        same host + identical raw log line, or
-        same host + same Suricata flow_id + same signature id.
-    One representative per event (earliest) is given to the agent; the event's
-    size is kept as `multiplicity`.
-
-STRATA - reported separately; never pool them into one headline accuracy
-    attack_compromise          publisher-labelled, compromise-stage labels; all of
-                               them unless the signature floods (> 100 events)
-    attack_compromise_flood    sampled from flooding compromise signatures
-    attack_recon               publisher-labelled scanning/foothold; sampled
-    attack_attacker_host       unlabelled, unexamined source, but involves the
-                               attacker host's IP; sampled (label from that rule)
-    benign_examined_confusable unlabelled in an EXAMINED source, and its signature
-                               also occurs on attack events (signature alone
-                               cannot decide); sampled
-    benign_examined_other      unlabelled in an examined source; sampled
-    unverified_unexamined      source never examined by the labelling rules, so the
-                               publisher established nothing about it. eval_label
-                               'unverified', NOT benign, and scored = no. Kept so the
-                               agent's behaviour on such alerts can be inspected and
-                               so an analyst can adjudicate them via overrides.csv.
-    adjudicated_*              analyst overrides from overrides.csv (all, scored)
-    Excluded and counted: ambiguous, unmatched.
-
-WHAT IS SCORED - two different questions, kept apart
-    PRIMARY, eval_label: was the activity behind the alert attack-related?
-        attack | benign | inconclusive  (scored = yes)   unverified (scored = no)
-        The agent's four-way output maps onto it as
-            malicious_true_positive -> attack
-            benign_true_positive, false_positive -> benign
-            inconclusive -> inconclusive
-    SECONDARY, disposition: did the DETECTOR make a correct claim? (benign
-        true positive vs false positive). Left EMPTY by this script for every
-        row; only rows an analyst fills are scored on it. It is never inferred
-        from eval_label.
-
-SAMPLING: seeded (--seed), spread round-robin across signatures so one
-signature cannot fill a stratum. Same inputs + same seed = same output.
-
-DEV / TEST: russellmitchell defaults to role "dev" (prompt and pipeline
-iteration allowed), harrison to "test" (held out: run once, do not tune on
-it). Tuning prompts against the test scenario invalidates its numbers.
-
-Relative paths resolve from the current working directory. Exit 0 passed,
-1 a critical check failed, 2 missing inputs or refused overwrite.
+Alerts are grouped into events and one representative per event is sampled into
+strata (seeded, spread across signatures); see docs/DESIGN.md. Unexamined sources are
+'unverified' and never scored. Exit 0 ok, 1 a check failed, 2 usage error.
 """
 
 from __future__ import annotations
@@ -127,17 +78,10 @@ def final_label(e: dict) -> tuple[str, str]:
 
 
 def event_key(a: Alert, host: str) -> tuple:
-    """What counts as ONE event: one log line, or one network TRANSACTION.
+    """One event = one log line, or one network transaction (DNS question, HTTP request).
 
-    A flow can carry several DNS or HTTP transactions, so flow + signature is
-    not enough: an external review reproduced two different DNS questions in one
-    flow being merged, the agent shown one question and scored on the other's
-    label. The transaction's own content (DNS question, HTTP request) is part of
-    the key. Alerts with no transaction content (e.g. repeated TLS errors on one
-    connection) stay grouped per flow and signature: splitting them by time
-    would count one connection many times. Whatever the key, a group whose
-    alerts disagree on status is excluded (see below), so a representative can
-    never be scored on another alert's label.
+    Flow and signature alone would merge different DNS questions of one flow. Alerts
+    without transaction content stay grouped per flow and signature.
     """
     if a.raw_log:
         return ("line", host, a.raw_log)

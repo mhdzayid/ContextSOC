@@ -1,49 +1,15 @@
-"""Build the defender-log index for one scenario (SQLite). AGENT-SAFE.
+"""Build the SQLite log index for one scenario.
 
-    python -m aisoc.logindex.build --scenario russellmitchell --plan
-    python -m aisoc.logindex.build --scenario russellmitchell
+    python -m aisoc.logindex.build --scenario russellmitchell [--plan]
 
-WHAT IS READ
-    data/ait_lds/<s>/gather/<host>/logs/**   only for hosts in the sanitised
-                                             inventory data/context/<s>/assets.yaml
-    data/ait_ads/<s>_wazuh.json, _aminer.json (alerts, via aisoc.normalise)
-    Nothing else: not labels/, rules/, dataset.yaml, the raw servers.yaml, or
-    any ground truth. Reported and NOT read: directories for hosts not in the
-    inventory (the attacker), files outside <host>/logs/, paths escaping logs/,
-    binary files, documents/archives/images (PDF etc., recognised by their
-    leading bytes), anything under <host>/logs/downloads/ (files the simulated
-    users downloaded), and testbed simulation logs (the user-simulation state
-    machines, sm.log): those describe the generator, not the network.
+Reads only the defender logs of inventory hosts (data/ait_lds/<s>/gather/<host>/logs)
+and the AIT-ADS alerts, never labels, rules or the raw servers.yaml. Skips the
+attacker host, downloaded files, binaries and the traffic generator's own logs.
+Every line becomes one row; forwarded Logstash copies are stored under their source
+host; timestamps that assume a year or zone are cross-checked against Wazuh alerts.
 
-FORWARDED RECORDS
-    The monitoring host stores Beats records forwarded by Logstash as JSON
-    (logstash/<host.name>/<date>-<dataset>.log, no filter). Such a line is the
-    collector's copy of an event on ANOTHER host. It is indexed under the source
-    host named in the record, with the embedded line's own time; the collector
-    host and collection time (@timestamp) are kept in separate columns.
-
-WHAT IS WRITTEN
-    data/indexes/<s>.sqlite          events, entities, alerts, coverage, checks
-    data/indexes/<s>.coverage.json   the same coverage and checks, readable
-    Built as <name>.partial and renamed only when complete. An existing index
-    is never replaced unless --overwrite (the old one is kept as .bak).
-
-EVERY LINE IS KEPT
-    Each line of each accepted file becomes one row with its raw text and
-    1-based line number, whether or not a timestamp or entities parse. Per file
-    the build checks rows == lines read. Timestamps that rely on an assumption
-    (no year / no zone in the line) are compared, per host and log family, with
-    Wazuh alerts that carry the same line, whose @timestamp is UTC.
-
-HOST/FAMILY MAP (schema 5)
-    host_families lists every (host, log family) present in events, with
-    counts of all and of forwarded rows. It is computed from the events table
-    itself (one sequential scan), so forwarded records appear under the source
-    host and the family of their embedded line, exactly as they are stored.
-    An index built with schema 4 gets it in place with aisoc.logindex.migrate.
-
-Exit status: 0 built and all critical checks passed; 1 a critical check failed
-(index kept as .failed for inspection); 2 usage error or refused overwrite.
+Writes data/indexes/<s>.sqlite and <s>.coverage.json (--plan only lists inputs).
+Exit 0 ok, 1 a check failed (index kept as .failed), 2 usage error.
 """
 
 from __future__ import annotations
@@ -67,6 +33,7 @@ from aisoc.logindex.lines import (family, from_db, iter_raw, location_family,
                                   looks_binary, raw_hash, sha256_new, to_db)
 from aisoc.logindex.parsers import (AUDIT_TS, FileContext, fast_key, kind_of, parse_event,
                                     pivots)
+from aisoc.logindex.store import utc
 from aisoc.normalise import NormaliseError, alert_files, load_scenario
 
 EXIT_OK, EXIT_FAILED, EXIT_USAGE = 0, 1, 2
@@ -117,12 +84,6 @@ CREATE INDEX ix_alerts_user ON alerts(username);
 """
 
 
-def utc(ts: float | None) -> str | None:
-    if ts is None:
-        return None
-    return datetime.fromtimestamp(ts, timezone.utc).isoformat().replace("+00:00", "Z")
-
-
 def sha256_path(p: Path) -> str:
     h = hashlib.sha256()
     with open(p, "rb") as fh:
@@ -131,7 +92,6 @@ def sha256_path(p: Path) -> str:
     return h.hexdigest()
 
 
-# ----------------------------------------------------------------- inventory
 
 def load_inventory(assets_yaml: Path) -> tuple[dict, dict]:
     """Sanitised assets.yaml -> (hosts, ip -> host_key)."""
@@ -255,7 +215,6 @@ def print_plan(accepted, rejected, ignored) -> None:
         print(f"   {rel:<60} {why}")
 
 
-# ----------------------------------------------------------------- build
 
 def build(db: sqlite3.Connection, accepted, year: int, batch: int, hn2key: dict,
           log=print) -> list[dict]:
@@ -347,9 +306,7 @@ def build(db: sqlite3.Connection, accepted, year: int, batch: int, hn2key: dict,
 
 
 def source_host(log_source: str | None, collector: str | None, hn2key: dict) -> str | None:
-    """Host where the logged event happened. For a collector's copy
-    (/var/log/logstash/<host.name>/...) that is the named host, not the sensor
-    that raised the alert; otherwise it is the sensor's own host."""
+    """Host where the logged event happened: the named host for a Logstash copy, else the sensor."""
     fam = location_family(log_source)
     if fam and fam.startswith("logstash/"):
         parts = fam.split("|")[0].split("/")
@@ -385,14 +342,10 @@ AUTHORITATIVE = ("wazuh", "suricata_alert")
 
 
 def fill_host_families(db: sqlite3.Connection) -> list[tuple]:
-    """(host, family, rows, forwarded rows) for every pair present in events.
+    """Fill host_families from the events themselves, so forwarded rows count under their source host.
 
-    Taken from the events rows themselves, not from source_files: a forwarded
-    record is stored under its source host and its embedded line's family,
-    and a JSON line with a message field can carry another family. NOT INDEXED
-    forces one sequential pass; walking the (host, msg_hash) index instead
-    fetches every row out of order, which took minutes on 25 M rows.
-    Does not commit: the caller decides (the migration runs it in a transaction).
+    NOT INDEXED forces one sequential scan; walking the index took minutes on 25M rows.
+    The caller commits.
     """
     rows = db.execute("SELECT host, family, COUNT(*), SUM(via_host IS NOT NULL)"
                       " FROM events NOT INDEXED GROUP BY host, family").fetchall()
@@ -406,14 +359,10 @@ def _event_text(raw, inner) -> str:
 
 
 def verify_timestamps(db: sqlite3.Connection, min_pairs: int = 5) -> list[dict]:
-    """Compare indexed line times with alerts that carry the same line.
+    """Check indexed line times against alerts that carry the same unique line.
 
-    Per HOST and family: one host's clock agreeing says nothing about another's.
-    Direct copies and forwarded copies are verified separately. Only lines
-    whose text is unique among that host's copies are used, so a repeated line
-    (cron sessions) cannot be paired with the wrong occurrence. Wazuh
-    @timestamp is UTC and decides the status; AMiner pairs are information only.
-    Does not commit: the caller decides (the migration runs it in a transaction).
+    Per host and family, direct and forwarded copies apart. Wazuh @timestamp (UTC)
+    decides the status; AMiner pairs are informational. The caller commits.
     """
     stats = defaultdict(lambda: {"diffs": [], "unmatched": 0, "nonunique": 0, "no_ts": 0})
     cur = db.execute("SELECT alert_id, source, ts, COALESCE(src_host, host), family, raw_hash,"
@@ -466,9 +415,7 @@ def verify_timestamps(db: sqlite3.Connection, min_pairs: int = 5) -> list[dict]:
                 st["no_ts"] += 1
             else:
                 st["diffs"].append(rows[0][0] - ats)
-    # Suricata fast.log lines vs the Suricata alerts for the same signature and
-    # connection on the same sensor: the alerts' time is UTC, so this checks the
-    # fast.log no-zone assumption. See fastlog_pairs for how pairs are formed.
+    # fast.log has no zone; check it against the UTC times of the matching Suricata alerts.
     for r in fastlog_pairs(db):
         st = stats[(r["host"], r["family"], "suricata_alert", "direct")]
         if r["status"] == "paired":
@@ -506,9 +453,7 @@ FRACTION_TOL_S = 0.002
 
 
 def _same_fraction(a: float, b: float) -> bool:
-    """Same sub-second part (to 2 ms, modulo one second). A time-zone or other
-    whole-second offset leaves the fraction unchanged, so this test does not
-    assume the zone it is used to check."""
+    """Same sub-second part (2 ms tolerance, modulo 1 s). Whole-second zone offsets leave it unchanged."""
     d = (a - b) % 1.0
     return min(d, 1.0 - d) < FRACTION_TOL_S
 
@@ -527,28 +472,18 @@ def _by_fraction(items) -> dict:
 
 
 def _same_fraction_items(index: dict, t: float) -> list:
-    """Items of a _by_fraction index whose time has t's sub-second part (±2 ms,
-    wrapping at the second): only the neighbouring buckets are examined, so a
-    key that recurs thousands of times costs no more than one that does not."""
+    """Items of a _by_fraction index whose sub-second part matches t (only neighbouring buckets)."""
     b = _ms_bucket(t)
     return [it for k in range(b - 3, b + 4) for it in index.get(k % 1000, ())
             if _same_fraction(t, it[0])]
 
 
 def fastlog_pairs(db: sqlite3.Connection):
-    """Pair each fast.log line with the Suricata alert for the same packet.
+    """Pair each fast.log line with the eve.json alert for the same packet.
 
-    Suricata writes the same packet time to fast.log and to the eve.json alert.
-    A pair needs the same sensor, signature id and connection (src, sport, dst,
-    dport) AND the same sub-second part of the time, and it must be unique on
-    BOTH sides: one alert time among the candidates, and one fast.log time for
-    that key and fraction (a rotation copy at the same time is the same
-    occurrence). Without the fraction test, a 5-tuple re-used on another day
-    (fixed ports, port reuse) could pair a line with an alert days away;
-    without the fast.log-side test, two lines could both pair with one alert.
-    Proximity in time is NOT used: that would assume the zone being checked.
-    Yields one dict per fast.log line with a parseable key; status is one of
-    paired | nonunique | unmatched | fraction_differs | no_ts.
+    Needs the same sensor, signature and connection, the same sub-second time, and
+    uniqueness on both sides. Time proximity is not used: it would assume the zone
+    being checked. Status: paired, nonunique, unmatched, fraction_differs or no_ts.
     """
     want: dict = defaultdict(list)
     for aid, ats, host, j in db.execute("SELECT alert_id, ts, host, json FROM alerts WHERE"
@@ -591,7 +526,6 @@ def fastlog_pairs(db: sqlite3.Connection):
             yield r
 
 
-# ----------------------------------------------------------------- main
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -667,7 +601,7 @@ def main(argv: list[str] | None = None) -> int:
     ver = verify_timestamps(db)
     db.commit()
 
-    # ------------------------------------------------------------ checks
+    # checks
     checks = []
 
     def check(name, ok, detail="", critical=True):
@@ -730,7 +664,7 @@ def main(argv: list[str] | None = None) -> int:
     db.close()
     elapsed = time.time() - t_start
 
-    # ------------------------------------------------------------ report
+    # report
     print("\nTIMESTAMP VERIFICATION (indexed line time - alert time, unique lines only)")
     print(f"   {'host':<18} {'family':<34} {'src':<6} {'copy':<9} {'pairs':>6} {'<=1s':>6}"
           f" {'median':>7} {'max':>8} {'unmatch':>7} {'nonuniq':>7}  status")

@@ -1,9 +1,4 @@
-"""Shared I/O and check helpers for the evaluator-only scripts.
-
-PATHS: every relative path given on the command line resolves from the
-current working directory. Run all commands from the project root. Every
-script prints the resolved absolute paths it uses.
-"""
+"""Shared I/O and check helpers for the evaluator scripts."""
 
 from __future__ import annotations
 
@@ -39,11 +34,9 @@ def sha256_file(p: Path) -> str:
 
 
 def iter_lines(path: Path) -> Iterator[tuple[int, str]]:
-    """(1-based line number, text) splitting on b'\\n' ONLY.
+    """Yield (1-based line number, text), splitting on newline bytes only, as the publisher counts.
 
-    The publisher counts lines "from the beginning of the file". Text-mode
-    iteration would also split on a lone '\\r' and silently shift every later
-    line number. Decoded as UTF-8 with surrogateescape so bytes round-trip.
+    Text mode would also split on a lone carriage return and shift every later number.
     .gz rotations are read transparently.
     """
     opener = gzip.open if path.suffix == ".gz" else open
@@ -64,16 +57,10 @@ def count_lines(path: Path) -> int:
 
 
 def log_family(rel_under_logs: str) -> tuple[str, str]:
-    """Group a log file with its rotations and dated siblings.
+    """Group a log file with its rotations: auth.log.1 -> ("", "auth.log").
 
-    apache2/intranet.x.com-access.log.2      -> ("apache2", "*access*")
-    auth.log.1                               -> ("", "auth.log")
-    logstash/intranet-server/2022-01-24-system.cpu.log
-                                             -> ("logstash/intranet-server", "system.cpu.log")
-    Apache and Horde are grouped by access/error KIND rather than vhost name
-    because the alert `location` uses a different file name from the gather
-    file (intranet-access.log vs intranet.smith.<...>.com-access.log), and the
-    publisher's own collection config indexes apache2/*access*.log* per host.
+    Apache and Horde logs group by access/error kind, because alert locations name
+    different files than the gathered ones.
     """
     rel = rel_under_logs.replace("\\", "/").lstrip("/")
     d, _, b = rel.rpartition("/")
@@ -97,10 +84,7 @@ def location_family(location: str | None) -> tuple[str, str] | None:
 
 
 def guard_outputs(paths: list[Path], overwrite: bool) -> list[Path]:
-    """Refuse to replace existing outputs unless overwrite; then back them up.
-
-    Returns the backup paths created. Exits with EXIT_USAGE on refusal.
-    """
+    """Refuse to replace existing outputs unless overwrite; otherwise back them up and return the backups."""
     existing = [p for p in paths if p.exists()]
     if existing and not overwrite:
         print("\nREFUSED: output already exists (pass --overwrite to replace;"

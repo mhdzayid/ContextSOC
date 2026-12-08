@@ -1,32 +1,10 @@
-"""Extract one AIT-LDSv2 scenario zip into the canonical data tree.
+"""Extract one AIT-LDSv2 scenario zip into data/ait_lds/<scenario>/.
 
-    python -m groundtruth.extract_dataset --zip "C:\\Users\\you\\Downloads\\russellmitchell.zip" --scenario russellmitchell --list
-    python -m groundtruth.extract_dataset --zip "C:\\Users\\you\\Downloads\\russellmitchell.zip" --scenario russellmitchell
+    python -m groundtruth.extract_dataset --zip <path>/russellmitchell.zip --scenario russellmitchell --md5 <from Zenodo>
 
-Writes  <out-dir>\\<scenario>\\  mirroring the zip's own layout:
-    dataset.yaml
-    processing\\config\\servers.yaml     raw inventory (evaluator-side; contains the attacker)
-    rules\\*.yaml                       the publisher's labelling rules
-    labels\\<host>\\logs\\...             line-level ground truth
-    gather\\<host>\\logs\\...             raw defender logs
-    EXTRACTED.json                     manifest of what was written
-
-EXCLUDED, deliberately:
-    gather\\attacker*\\   adversary-side logs: attack-step logs, the exfiltration
-                         tool's log, reassembled exfiltrated files, TLS keys.
-                         Nothing defender-side should ever read them.
-    *.pcap*              packet captures (0.8 GB / 1.7 GB); not used.
-    environment\\, gather\\*\\configs, gather\\*\\facts   testbed provisioning;
-                         not used, and environment\\ holds generator templates.
-
---logs examined  extracts only the log families the publisher's labelling
-                 examined (enough for ground truth). The default, --logs all,
-                 also extracts the unexamined logs (mail, syslog, other hosts),
-                 which the agent needs as evidence for alerts from those hosts.
-
-Relative paths resolve from the current working directory. Refuses to write
-into a non-empty scenario folder unless --overwrite. Exit 0 ok, 1 a check
-failed, 2 usage error.
+Keeps the zip's layout and writes EXTRACTED.json. Never extracts attacker-side logs,
+packet captures or testbed provisioning files. --logs examined extracts only the
+labelled sources. Exit 0 ok, 1 a check failed, 2 usage error.
 """
 
 from __future__ import annotations

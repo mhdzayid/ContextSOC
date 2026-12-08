@@ -1,24 +1,11 @@
-"""Build the agent-visible asset inventory from the testbed's servers.yaml.
+"""Write the agent's asset inventory: a whitelisted copy of the testbed's servers.yaml.
 
-AGENT-SAFE OUTPUT, EVALUATOR-SIDE INPUT. The raw servers.yaml defines the
-attacking host (its IP, and log paths naming the exploit and exfiltration
-tools) and carries testbed-generator metadata ("kyoushi"). Handing it to the
-agent's retrieval corpus would leak the answer. This module writes a cleaned
-copy; the agent must only ever read that copy.
+The raw file names the attacker host and the traffic generator, so the agent only
+reads this copy, and only fields a real inventory would hold are kept.
 
-WHITELIST, NOT BLACKLIST
-    An earlier version removed entries matching a list of attack words. That
-    let through everything nobody thought to list - the whole log-collection
-    config including generator metadata. Now only fields a real asset
-    inventory would hold are kept; everything else is dropped by default.
+    python -m aisoc.assets --servers data/ait_lds/<s>/processing/config/servers.yaml --out data/context/<s>/assets.yaml
 
-    python -m aisoc.assets --servers data\\ait_lds\\russellmitchell\\processing\\config\\servers.yaml
-                           --out data\\context\\russellmitchell\\assets.yaml
-
-Relative paths resolve from the current working directory (run from the
-project root). Refuses to overwrite an existing output unless --overwrite; with --overwrite the
-previous file is kept as <name>.<timestamp>.bak.
-Exit status: 0 clean, 1 residual leak found (nothing written), 2 usage error.
+Exit 0 ok, 1 something leaked (nothing written), 2 usage error.
 """
 
 from __future__ import annotations

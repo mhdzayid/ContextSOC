@@ -1,14 +1,7 @@
-# Step 2: stability of the frozen harrison result (PREREGISTRATION_ADDENDUM_1.md). About 2 hours.
-# Run from the ContextSOC root:  powershell -ExecutionPolicy Bypass -File .\scripts\run_stability.ps1
-# Safe to re-run: finished runs resume, nothing is re-asked.
+# Stability of the registered harrison result (preregistration\PREREGISTRATION_ADDENDUM_1.md). About 2 hours.
+# powershell -ExecutionPolicy Bypass -File .\scripts\run_stability.ps1   (resumable)
 param([string]$Py = "python")
-$ErrorActionPreference = 'Stop'
-function Step($label, [scriptblock]$sb) {
-    Write-Host "`n=== $label" -ForegroundColor Cyan
-    & $sb
-    if ($LASTEXITCODE -gt 1) { throw "$label failed with exit code $LASTEXITCODE" }
-    if ($LASTEXITCODE -eq 1) { Write-Host "$label finished with some non-ok rows (kept, scored as escalate)" -ForegroundColor Yellow }
-}
+. "$PSScriptRoot\common.ps1"
 Step "pre-registration check" { & $Py -m evaluation.prereg --check }
 
 foreach ($tag in @('rerun', 't07_s1', 't07_s2', 't07_s3', 't07_s4')) {
@@ -39,4 +32,4 @@ Step "sampling stability, investigator alone" { & $Py -m evaluation.extra_metric
     --stability "$R\test_sp_gemma4-12b_harrison_t07_s1" "$R\test_sp_gemma4-12b_harrison_t07_s2" `
     "$R\test_sp_gemma4-12b_harrison_t07_s3" "$R\test_sp_gemma4-12b_harrison_t07_s4" `
     --out .\reports\stability_t07_sp }
-Write-Host "`nDone. Send me the reports\extra_harrison and reports\stability_* folders." -ForegroundColor Green
+Write-Host "`nDone. Reports: reports\extra_harrison and reports\stability_*" -ForegroundColor Green

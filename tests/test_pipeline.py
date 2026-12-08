@@ -1,11 +1,4 @@
-"""Behaviour and failure-path tests. Standard library only.
-
-    python -m unittest discover -s tests -v        (run from the project root)
-
-A tiny synthetic scenario is built in a temporary folder whose path contains
-spaces. Every expected status is known in advance, so these tests check that
-outputs are CORRECT, not merely that the scripts exit cleanly.
-"""
+"""Ground truth and eval-set builders on a tiny synthetic scenario with known answers."""
 
 from __future__ import annotations
 
@@ -264,7 +257,7 @@ class Pipeline(unittest.TestCase):
             rows = list(csv.DictReader(fh))
         self.assertNotIn(f"{SCEN}:wazuh:4", {r["alert_id"] for r in rows})
 
-    # ---- regression tests for the external review of 2026-10-12 ----------
+    # regression tests
 
     def _append(self, rel, lines):
         f = self.base / rel
@@ -306,7 +299,7 @@ class Pipeline(unittest.TestCase):
                                     "src_ip": src, "dest_ip": dst}})
 
     def test_dns_resolver_address_alone_is_not_forwarding(self):
-        # External review case: the resolver log has an ATTACK-labelled query
+        # The resolver log has an ATTACK-labelled query
         # from client 10.0.0.5; the alert is a different client (10.0.0.66)
         # asking the resolver (10.0.0.1) the same name. The resolver's address
         # is an endpoint of every client query, so it proves nothing about

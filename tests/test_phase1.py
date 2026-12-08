@@ -1,7 +1,4 @@
-"""Phase 1: batch runner (triage), scorer and baselines (evaluation).
-
-    python -m unittest tests.test_phase1 -v
-"""
+"""Batch runner, reviewer, scorer and baselines, against a fake Ollama server."""
 
 import ast
 import csv
@@ -30,7 +27,7 @@ def quiet(fn, argv):
     return rc, buf.getvalue()
 
 
-# ------------------------------------------------------------------ fake Ollama
+# fake Ollama
 
 def valid_answer(request: dict, activity: str = "benign") -> dict:
     """A schema-valid v3 answer citing the first evidence id offered."""
@@ -207,7 +204,7 @@ class Runner(unittest.TestCase):
         self.assertFalse(info["fits_cap"])
 
 
-    # ---------------------------------------------------------- challenge mode
+    # challenge mode
 
     def thesis(self, name, mode):
         FakeOllama.mode = mode
@@ -281,7 +278,7 @@ class Runner(unittest.TestCase):
         self.assertEqual(rc, 2, out)
 
 
-# ------------------------------------------------------------------ scorer
+# scorer
 
 def write_key(path: Path, rows: list[tuple]):
     cols = ["alert_id", "stratum", "eval_label", "scored", "signature"]

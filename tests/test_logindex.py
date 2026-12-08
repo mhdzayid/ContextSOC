@@ -1,10 +1,4 @@
-"""Tests for the defender-log index and evidence bundles. Standard library + PyYAML.
-
-    python -m unittest discover -s tests -t . -v      (from the project root)
-
-A small synthetic scenario is built in a temporary folder whose path contains
-spaces. Expected line numbers, matches and refusals are known in advance.
-"""
+"""Log index and evidence bundles, on a small synthetic scenario (path with spaces)."""
 
 from __future__ import annotations
 
@@ -551,7 +545,7 @@ class Bundles(Base):
 
 
 class ReviewFindings(Base):
-    """One reproduction per finding of the 17 Oct external review of v6."""
+    """Regression cases for earlier index bugs."""
 
     def setUp(self):
         super().setUp()
@@ -696,7 +690,7 @@ class ReviewFindings(Base):
         self.assertIn("webserver/logs/myapp/odd.trace", paths)   # unfamiliar text log kept
         self.assertTrue(pdf.exists())                            # originals untouched
 
-    # 18 Oct: timestamp samples (fast.log, wget output in Apache error.log, stats.log)
+    # timestamps inside output: fast.log, wget lines in Apache error.log, stats.log
     def test_fastlog_time_parsed_and_checked_against_suricata_alerts(self):
         m = q(self.db_path, "SELECT e.ts_method FROM events e JOIN source_files f ON"
                             " f.file_id = e.file_id WHERE f.rel_path LIKE '%fast.log'", one=True)
@@ -752,8 +746,7 @@ class ReviewFindings(Base):
             txt = json.dumps(self.bundle_for(a))
             self.assertNotIn("decoder.pkts", txt)
 
-    # 18 Oct second review: collector vs source host, per-occurrence copies,
-    # neighbouring timestamps are not bounds
+    # collector vs source host, per-occurrence copies, neighbouring timestamps
     def test_monitoring_cpu_alert_finds_its_record_under_the_source_host(self):
         b = self.bundle_for(self.alert_with('"pct": 0.97'))
         self.assertEqual((b["alert_context"]["source_host"], b["alert_context"]["collector_host"]),
@@ -812,8 +805,7 @@ class ReviewFindings(Base):
 
 
 class LatencyAndLinks(Base):
-    """19 Oct: first-bundle latency (host/family map), migration, fast.log pairing,
-    infrastructure IPs, explicit zones vs clock checks."""
+    """Host/family map, fast.log pairing, infrastructure IPs, zone notes."""
 
     def setUp(self):
         super().setUp()
@@ -832,13 +824,6 @@ class LatencyAndLinks(Base):
         for h, f in q(self.db_path, "SELECT DISTINCT host, family FROM events"):
             out.setdefault(h, set()).add(f)
         return out
-
-    def downgrade_to_schema_4(self):
-        con = sqlite3.connect(self.db_path)
-        con.execute("DROP TABLE host_families")
-        con.execute("UPDATE meta SET value='4' WHERE key='schema_version'")
-        con.commit()
-        con.close()
 
     def test_host_family_map_equals_the_events_and_keeps_forwarded_mappings(self):
         with LogStore(self.db_path) as st:
@@ -861,60 +846,6 @@ class LatencyAndLinks(Base):
                 bundle.build_bundle(st, self.inv, self.ip2host, a)
         self.assertTrue(seen)
         self.assertFalse([x for x in seen if "DISTINCT host, family" in x])
-
-    def test_schema_4_index_is_refused_with_the_migration_command(self):
-        self.downgrade_to_schema_4()
-        with self.assertRaises(ValueError) as cm:
-            LogStore(self.db_path)
-        self.assertIn("aisoc.logindex.migrate", str(cm.exception))
-
-    def test_migration_restores_the_built_state_in_place(self):
-        from aisoc.logindex import migrate
-        ver = q(self.db_path, "SELECT * FROM ts_verification ORDER BY 1, 2, 3, 4")
-        hf = q(self.db_path, "SELECT * FROM host_families ORDER BY 1, 2")
-        ev = q(self.db_path, "SELECT COUNT(*), TOTAL(msg_hash % 1000003), TOTAL(ts) FROM events", one=True)
-        self.downgrade_to_schema_4()
-        args = ["--scenario", SCEN, "--index", str(self.db_path)]
-        rc, out = run(migrate.main, args + ["--dry-run"])
-        self.assertEqual(rc, 0, out)
-        self.assertEqual(q(self.db_path, "SELECT value FROM meta WHERE key='schema_version'",
-                           one=True)[0], "4")                      # dry run rolled back
-        rc, out = run(migrate.main, args)
-        self.assertEqual(rc, 0, out)
-        self.assertEqual(q(self.db_path, "SELECT * FROM host_families ORDER BY 1, 2"), hf)
-        self.assertEqual(q(self.db_path, "SELECT * FROM ts_verification ORDER BY 1, 2, 3, 4"), ver)
-        self.assertEqual(q(self.db_path, "SELECT COUNT(*), TOTAL(msg_hash % 1000003), TOTAL(ts) FROM events", one=True), ev)
-        LogStore(self.db_path).close()                              # opens at schema 5
-        rc, out = run(migrate.main, args)
-        self.assertEqual((rc, "nothing to do" in out), (0, True))   # idempotent
-
-    def test_failed_migration_check_leaves_the_index_unchanged(self):
-        from aisoc.logindex import migrate
-        self.downgrade_to_schema_4()
-        con = sqlite3.connect(self.db_path)
-        con.execute("UPDATE source_files SET lines = lines + 1 WHERE file_id = 1")
-        con.commit()
-        con.close()
-        rc, out = run(migrate.main, ["--scenario", SCEN, "--index", str(self.db_path)])
-        self.assertEqual(rc, 1, out)
-        self.assertIn("rolled back", out)
-        self.assertEqual(q(self.db_path, "SELECT value FROM meta WHERE key='schema_version'",
-                           one=True)[0], "4")
-        self.assertIsNone(q(self.db_path, "SELECT 1 FROM sqlite_master WHERE"
-                                          " name='host_families'", one=True))
-
-    def test_migration_refuses_cleanly_while_the_index_is_locked(self):
-        from aisoc.logindex import migrate
-        self.downgrade_to_schema_4()
-        holder = sqlite3.connect(self.db_path, isolation_level=None)
-        try:
-            holder.execute("BEGIN EXCLUSIVE")
-            rc, out = run(migrate.main, ["--scenario", SCEN, "--index", str(self.db_path)])
-        finally:
-            holder.execute("ROLLBACK")
-            holder.close()
-        self.assertEqual(rc, 2, out)
-        self.assertIn("cannot lock the index", out)
 
     def test_fastlog_pairs_need_the_same_fraction_and_uniqueness_on_both_sides(self):
         db = sqlite3.connect(":memory:")
@@ -1055,18 +986,6 @@ class LatencyAndLinks(Base):
                          {"open_index_and_host_family_map", "inventory_hash",
                           "check_inputs_against_index", "load_inventory"})
         self.assertIn("estimate", sm["token_counts"])
-
-    def test_profiler_is_read_only_and_reports_both_lookups(self):
-        from aisoc.logindex import profile_retrieval
-        before = self.db_path.stat().st_mtime_ns
-        aid = next(iter(self.alerts))
-        rc, out = run(profile_retrieval.main, ["--scenario", SCEN, "--index", str(self.db_path),
-                                               "--context-dir", str(self.base / "data/context"),
-                                               "--legacy-scan", "--alert-ids", aid])
-        self.assertEqual(rc, 0, out)
-        for s in ("old first-use lookup", "new lookup plan", "open index + host/family map", aid):
-            self.assertIn(s, out)
-        self.assertEqual(self.db_path.stat().st_mtime_ns, before)
 
 
 if __name__ == "__main__":

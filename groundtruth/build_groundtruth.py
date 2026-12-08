@@ -1,65 +1,16 @@
-"""Map every normalised alert to the publisher's line-level labels.
+"""Map every normalised alert to the publisher's line-level labels. Evaluator only.
 
     python -m groundtruth.build_groundtruth --scenario russellmitchell
 
-EVALUATOR-ONLY. Reads labels and labelling rules. Its outputs must never be
-given to the SOC agent or placed in its retrieval corpus.
+The labelling rules examined 8 (host, log) sources and listed only attacker
+actions, so "no label" is not taken as benign. Each alert gets one status:
+attack, unlabelled_examined, unlabelled_unexamined, unlabelled_attacker_host,
+ambiguous or unmatched (docs/DESIGN.md).
 
-INPUTS (relative paths resolve from the current working directory)
-    --alerts-dir  data\\ait_ads              <scenario>_wazuh.json, <scenario>_aminer.json
-    --lds-dir     data\\ait_lds              <scenario>\\{labels,gather,rules,processing\\config\\servers.yaml}
-OUTPUTS
-    --out-dir     outputs\\groundtruth       groundtruth_<scenario>.csv
-                                            groundtruth_<scenario>.summary.json
-
-WHAT "LABEL" MEANS HERE - read before using any count
-    The publisher labels individual log lines and states that events with no
-    label "can be considered to be labeled as normal". Inspecting the
-    publisher's own labelling rules (rules\\*.yaml) shows two limits:
-      1. The rules examined only eight (host, log) sources - exactly the eight
-         label files. Mail, syslog, other hosts and all network-IDS output were
-         never examined. "Normal" there means "never looked at".
-      2. Inside examined sources the rules match enumerated attacker actions.
-         An unlisted action is left unlabelled: the reverse-shell request is
-         absent from the web-shell rule's 28 (russellmitchell) / 10
-         (harrison) enumerated payloads, so it is unlabelled.
-    So "no label" is never collapsed into "benign". Each alert gets one status:
-
-      attack                    matched line(s), all carry publisher labels
-      unlabelled_examined       matched in an examined source; no label. Normal by
-                                the publisher's convention (known gap: point 2)
-      unlabelled_unexamined     source never examined by any labelling rule
-      unlabelled_attacker_host  as above, but the alert involves the attacker
-                                host's own IP - attack traffic outside label coverage
-      ambiguous                 identical text on several lines, labels disagree
-      unmatched                 should be findable in an examined source, is not
-
-MAPPING
-    audit_event_id    Wazuh joins all records of one audit event into one
-                      full_log, so an audit alert that matches no single line
-                      is mapped by its event id msg=audit(<time>:<serial>).
-    exact_line_text   the alert's raw log line (Wazuh full_log, AMiner
-                      RawLogData[0]) is matched EXACTLY against gather logs of
-                      the SAME host (agent IP -> inventory) and the SAME log
-                      family (location -> rotations of that log). No fuzzy or
-                      cross-host fallback: a miss is reported, not guessed.
-    dns_client_leg / dns_forwarded_leg
-                      Suricata eve records carry no log line. DNS alerts are
-                      mapped to the examined resolver log (dnsmasq) by query
-                      name and time (within --dns-max-skew seconds) plus one of:
-                      CLIENT LEG - the logged client is one of the alert's
-                      endpoints; FORWARDED LEG - one endpoint is the resolver
-                      and the other is the upstream the resolver logged
-                      forwarding THIS name to ("forwarded <name> to <ip>").
-                      A resolver address alone proves nothing (every client
-                      query carries it). On the forwarded leg the client is
-                      unknown, so every same-name query near the forward is a
-                      candidate; candidates whose labels disagree make the
-                      alert 'ambiguous'. Anything else is dns_unmapped.
-    Line numbers are 1-based and count b'\\n' only, matching the publisher.
-
-Exit status: 0 all critical checks passed; 1 a critical check failed (outputs
-still written, marked FAILED); 2 missing inputs or refused overwrite.
+Matching is exact, on the same host and log family: by audit event id, by raw line,
+or for Suricata DNS alerts by query name and time in the resolver log. A miss is
+reported, never guessed. Writes outputs/groundtruth/groundtruth_<s>.csv and
+.summary.json. Exit 0 ok, 1 a check failed (outputs marked FAILED), 2 usage error.
 """
 
 from __future__ import annotations
@@ -99,7 +50,6 @@ _MONTHS = {m: i for i, m in enumerate(
     "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
 
 
-# ----------------------------------------------------------------- inputs
 
 def load_inventory(path: Path):
     """agent IP -> host key; plus the attacker host's IPs (evaluator-only)."""
@@ -254,7 +204,6 @@ def syslog_epoch(line: str, year: int) -> float | None:
         return None
 
 
-# ----------------------------------------------------------------- core
 
 def build(args) -> int:
     t0 = time.time()
@@ -411,21 +360,11 @@ def build(args) -> int:
         examined = bool(host and fam and (host, fam) in ls.families)
         status, method, reason, lines, skew = "", "", "", [], None
         if kind == "dns":
-            # Two legs of one DNS lookup reach a network sensor, and they need
-            # different evidence:
-            #  * CLIENT LEG (client <-> resolver). The resolver logs the client,
-            #    so the logged client must be one of the alert's endpoints.
-            #  * FORWARDED LEG (resolver <-> upstream). The packet carries the
-            #    resolver's own address, not the client's. It is accepted only if
-            #    one endpoint is the resolver AND the other is the upstream the
-            #    resolver log says it forwarded THIS name to ("forwarded <name>
-            #    to <ip>") within the time limit. A resolver address alone does
-            #    not establish forwarding: an ordinary client query also carries
-            #    it (an external review reproduced another client's label being
-            #    attached that way).
-            # On the forwarded leg the client is genuinely unknown, so EVERY
-            # same-name query near the forward is a candidate; if their labels
-            # disagree the alert becomes 'ambiguous'.
+            # Client leg (client <-> resolver): the logged client must be an alert endpoint.
+            # Forwarded leg (resolver <-> upstream): the resolver must have logged forwarding
+            # this name to that upstream; the resolver address alone proves nothing. There the
+            # client is unknown, so every same-name query nearby is a candidate, and
+            # disagreeing labels make the alert ambiguous.
             lim = args.dns_max_skew
             ends = {a.src_ip, a.dst_ip} - {None}
             named = [c for c in dns_hits.get(extra, []) if c[2] is not None]
@@ -540,10 +479,8 @@ def build(args) -> int:
             wanted[path].add(int(n))
     fetched = {}
     for path, nums in wanted.items():
-        # Deliberately NOT iter_lines(): an independent reader (whole-file
-        # split on b"\n"), so a line-numbering bug in one would show up as a
-        # mismatch. .gz rotations are decompressed first; reading them raw
-        # compared compressed bytes and failed every .gz citation.
+        # A second, independent reader (not iter_lines), so a line-numbering bug
+        # shows up as a mismatch. .gz rotations are decompressed first.
         raw = (lds / path).read_bytes()
         if path.endswith(".gz"):
             raw = gzip.decompress(raw)
