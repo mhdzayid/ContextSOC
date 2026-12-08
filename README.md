@@ -10,6 +10,34 @@ It is built and tested on two public datasets from the AIT Austrian Institute of
 alerts raised on those logs). Both roles run locally on a laptop GPU (gemma4:12b via Ollama),
 with no cloud calls.
 
+## Why an AI SOC
+
+Attackers now use AI to automate reconnaissance, phishing and exploit development, and
+attacks move faster than people can triage them. CrowdStrike's *Agentic SOC Guide* reports
+that AI-enabled adversaries increased attacks by 89% year over year, and that the fastest
+eCrime breakout time in 2025 was 27 seconds (citing its 2026 Global Threat Report). Its
+argument: a SOC that runs at human speed cannot keep up, so AI agents should take over the
+high-volume work, starting with alert triage, while analysts stay in command.
+
+ContextSOC is a small, measured version of that first step: an AI triage agent with the
+safeguards the guide asks for.
+
+| The guide's principle | In ContextSOC |
+|---|---|
+| Automate triage: add context to alerts and suppress false positives, while humans validate escalations | An evidence bundle per alert; benign alerts can be closed (9 of 19 on the test), and anything uncertain goes to an analyst |
+| Keep humans in command: bounded autonomy, recommending kept apart from acting | The system only recommends dismiss or escalate and never acts on hosts; a dismissal needs two independent model calls to agree |
+| Every decision explainable and traceable to its data | Each finding cites evidence records, and every prompt and answer is saved in `results/` |
+| Rule-based automation for deterministic tasks, agents for context-dependent ones | A signature lookup is the rules baseline: fine on familiar alerts, but on a new network it missed 21 of 75 attacks, against 3 for the model |
+| Measure fewer missed detections and fewer false positives | Attacks missed and benign alerts closed are the two headline metrics, on a held-out scenario |
+| Protect the AI itself, for example against prompt injection | Not yet tested; on the roadmap |
+| Investigation and correlation also have high automation potential | The 3 remaining misses are a correlation problem; incident grouping is version 2 |
+
+The guide describes a whole platform: many cooperating agents, threat intelligence and
+automated response across real enterprise data. ContextSOC covers one step, alert triage,
+with two model roles, on a simulated network, running on a laptop.
+
+Source: CrowdStrike, [*The Agentic SOC Guide: A Four-Step Journey to AI-Powered Security
+Operations*](https://www.crowdstrike.com/en-us/resources/guides/agentic-soc-guide-journey-to-ai-powered-secops/), 2026.
 ## Result
 
 Tested once on a held-out scenario, with the test design registered before the run:
