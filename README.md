@@ -133,21 +133,29 @@ preregistration/   the registration and its addenda
 
 ## Scope and next steps
 
-ContextSOC covers alert triage: gathering evidence, judging each alert and deciding whether
-to dismiss or escalate it. Threat intelligence is left out for now. The datasets come from a
-simulated network, so their IP addresses and domains are not real-world infrastructure and
-reputation lookups would return nothing meaningful. I plan to add threat-intel enrichment once
-I have real-world data to test it on.
+An AI SOC should help analysts do three things: close the noise, connect related alerts
+into incidents, and escalate what matters with the evidence attached. Noise here means both
+false positives and true positives on harmless activity.
 
-I am currently working on the two problems the results point to:
+Version 1 covers closing and escalating, one alert at a time. Even without correlation, it
+closed 9 of the 19 benign alerts on the test while missing 3 of 75 attacks. It leans towards
+escalating on purpose. A needless escalation costs analyst time, but a missed attack lets an
+attacker operate undetected, which is why false negatives are treated as the more dangerous
+error in security ([Check Point](https://www.checkpoint.com/jp/cyber-hub/cyber-security/understanding-false-negatives-in-cybersecurity/)).
 
-1. **Fewer false positives.** Alert fatigue from false positives is one of the biggest
-   problems in a SOC. Today the system closes 9 of the 19 benign test alerts; the aim is to
-   close more without missing more attacks.
-2. **Correlation.** Judging each alert together with the alerts around it, which is what the
-   3 missed attacks needed.
+I am now working on the other two:
 
-Each change will be tested on a scenario the system has not seen (wardbeck).
+1. **Correlation.** Judging each alert together with the alerts around it, grouped into
+   incidents. The 3 missed attacks had occured because of this.
+2. **A better balance on false positives.** Closing more benign alerts without missing more
+   attacks.
+
+Each change will be tested on the six AIT-LDSv2 scenarios the system has not seen yet.
+
+Threat intelligence is left out for now. The datasets come from a simulated network, so
+their IP addresses and domains are not real-world infrastructure and reputation lookups
+would return nothing meaningful. In a real deployment, though, threat intelligence is one
+of the main building blocks of an agentic SOC.
 
 ## Data and licence
 
@@ -161,5 +169,3 @@ included. Please cite:
 - M. Landauer, F. Skopik, M. Wurzenberger. *Introducing a New Alert Data Set for Multi-Step
   Attack Analysis.* CSET 2024. [doi:10.1145/3675741.3675748](https://doi.org/10.1145/3675741.3675748)
 
-Built with the help of AI coding assistants. Every experiment ran on my laptop; the traces
-are in `results/`.
