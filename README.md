@@ -150,7 +150,7 @@ I am now working on the other two:
 2. **A better balance on false positives.** Closing more benign alerts without missing more
    attacks.
 
-Each change will be tested on the six AIT-LDSv2 scenarios the system has not seen yet.
+Each change will be tested on the six remaining scenarios of the same dataset the system has not seen yet.
 
 Threat intelligence is left out for now. The datasets come from a simulated network, so
 their IP addresses and domains are not real-world infrastructure and reputation lookups
