@@ -66,7 +66,7 @@ benign alerts:
   (17 and 20 of 30), so the larger, slower models gave no clear gain.
 
 ## How it works
-![ContextSOC workflow](docs/workflow.jpg)
+![ContextSOC workflow](docs/WORKFLOW.jpeg)
 
 
 1. The defender logs are indexed in SQLite. For each alert, the evidence bundle holds the
