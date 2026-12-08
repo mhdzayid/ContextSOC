@@ -66,17 +66,8 @@ benign alerts:
   (17 and 20 of 30), so the larger, slower models gave no clear gain.
 
 ## How it works
+![ContextSOC workflow](docs/workflow.jpg)
 
-```mermaid
-flowchart LR
-    L[(Log index)] --> B
-    A[Alert] --> B[Evidence bundle]
-    B --> I[Investigator<br/>gemma4:12b]
-    I -->|malicious or unknown| E[Escalate]
-    I -->|benign| R[Reviewer<br/>fresh context]
-    R -->|benign| D[Dismiss]
-    R -->|anything else| E
-```
 
 1. The defender logs are indexed in SQLite. For each alert, the evidence bundle holds the
    line that fired it, nearby events sharing an IP, user or process, related alerts and the
